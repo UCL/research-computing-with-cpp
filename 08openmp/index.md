@@ -9,7 +9,6 @@ This week we'll focus on pushing for higher performance in our code. We'll look 
 - [Parallel Computing Paradigms](01_parallel_programming.html)
   - Why do we need parallel programming?
   - What are shared- and distributed-memory parallelism?
-  - What are weak and strong scaling?
 - [An introduction to OpenMP](02_intro_openmp.html)
   - Parallelising loops
   - Reductions
