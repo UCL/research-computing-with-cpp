@@ -16,11 +16,11 @@ We've seen invariants a few times in this course already, but we haven't discuss
 
 For our purposes the **state** of a program at any point can be taken to be the value of all variables and data stored in all allocated memory in the program. The **state space** is the set of all possible states. We will write the state space as $\Sigma$, and a state as $\sigma \in \Sigma$. As you can imagine, for a large and complex program the states, and the state space, can be extremely large! Furthermore, for an _imperative language_ (like C++, see week 5 on Programming Paradigms) any line of code can in principle modify the state, and reasoning about what's going on in programs is in general extremely difficult. 
 
-One of the advantages of the object oriented programming paradigm is that is divides the state into smaller components. If we want to reason about objects of a given class, we only need to worry about the object state space, rather than the program state space. An object's state space is determined by the value of all the member variables of that class, along with any additional memory/resources that it allocates. OOP helps us simplify further by restricting access to the variables that make up this state space: if we make all of our data private then **the only way to modify the state of an object is through its public interface**.
+One of the advantages of the object oriented programming paradigm is that is divides the state into smaller components. If we want to reason about objects of a given class, we only need to worry about the object's state space, rather than the program state space. An object's state space is determined by the value of all the member variables of that class, along with any additional memory/resources that it allocates. OOP helps us simplify further by restricting access to the variables that make up this state space: if we make all of our data private then **the only way to modify the state of an object is through its public interface**.
 
 ### State Conditions
 
-We can write a condition on state as a logical formula $P(\sigma)$. For example, suppose we define a class that stores an array $\vec v$ of size $N$. We could have the condition that this array is sorted. If we were to write this out more formally, we could write:
+We can write a condition on a state as a logical formula $P(\sigma)$. For example, suppose we define a class that stores an array $\vec v$ of size $N$, so that the state is defined as $\sigma = (\vec v, N)$. We could have the condition that this array is sortedl if we were to write this out more formally, we might write:
 
 $P(\sigma) \equiv \forall i,j \in [0,N). i < j \implies \vec v_i \le \vec v_j$.
 
