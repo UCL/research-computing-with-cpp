@@ -2,9 +2,9 @@
 title: An introduction to OpenMP
 ---
 
-## An introduction to OpenMP
+## Shared Memory Programming with OpenMP
 
-OpenMP is a way of parallelising C++ (and Fortran) code for multi-core, shared-memory systems. It can also be used to offload computations to accelerators like GPUs, but that is beyond the scope of this course.
+OpenMP is a way of parallelising C, C++, and Fortran code for multi-core, shared-memory systems. It is not a core part of these languages; but rather it is an extension to the language that is widely supported by major compilers. 
 
 The way that we use OpenMP is through **preprocessor directives**, statements that augment our code to give extra information to the compiler, allowing it to parallelise the code automatically. We'll describe the syntax for these directives in a later section but as a very quick example of what OpenMP looks like, this is how we can parallelise a loop using a `parallel for` directive:
 
@@ -19,7 +19,7 @@ That's it! Adding just one line before a loop we want to parallelise is how simp
 
 An additional advantage of the directive-based approach is that it allows us to simultaneously support serial code compiled *without* OpenMP. **If we compile this code without informing the compiler we wish to use OpenMP, it will simply ignore the directives and treat it as sequential code.** 
 
-OpenMP is not a library or a piece of software but a *specification* which is continually evolving, with the latest 6.1 version being released in November 2026. Compiler developers will implement parts of the specification as appropriate for their userbases and support in GCC at least is minimal for the very latest features. See the [OpenMP page in the GCC wiki](https://gcc.gnu.org/wiki/openmp) for details on compatibility with the current specification.
+OpenMP is not a library or a piece of software but a *specification* which is continually evolving, with the latest 6.1 version being released in November 2026. Compiler support takes time to catch up with the specification, so new features are not always available, and not every compiler ends up supporting every feature. The core features that we are interested in on this course have been supported for many years on all major compilers. See the [OpenMP page in the GCC wiki](https://gcc.gnu.org/wiki/openmp) for details on compatibility with the current specification.
 
 ### Compiling OpenMP code
 
@@ -69,7 +69,7 @@ Every OpenMP directive starts the same way:
 
 You have already seen a similar kind of preprocessor directive when including header files! For example, `#include <iostream>` tells the C++ **preprocessor**[^preprocessor] to paste the contents of the iostream header directly into the C++ file to make the header's contents available to that file. You will also have come across a pragma directive: `#pragma once`. This specific directive tells the preprocessor to *only* include the header file if it has *not* already been included somewhere earlier in the chain of included files. If you've seen older headers, you may have also come across `#define` and `#if` to create **include guards** around the contents of headers, which allow the preprocessor to similarly avoid including a header multiple times in one file. 
 
-[^preprocessor]: You may not have had to learn much about the preprocessor while using modern C++. It is used far more widely in older C++ and in C and, really, modern C++ has better built-in ways to provide the same functionality the preprocessor provides. At a high level, it is a text processor that can understand specific directives like `#include` and manipulate the text in C++ files appropriately. In C++ development you likely won't need to know much more than this.
+[^preprocessor]: At a high level, the pre-processor is a text processor that can understand specific directives like `#include`, as well as custom macros, and manipulate the text in C++ files appropriately. Besides the pragmas that we use for includes and OpenMP, a common use of the pre-processor is to define conditional compilation: compiling different code under different circumstances. For example, different architectures have different SIMD registers, and code that targets them in a highly optimised way can be different for these different machines. With suitable preprocessor directives, the preprocessor can include the correct code for the target system and remove the irrelevant code before compilation happens. 
 
 OpenMP uses its `#pragma omp` directives to control automatic parallelisation in code. If this is a little confusing at this stage, don't worry, it will become clear as you start experimenting with the OpenMP constructs through some examples.
 
@@ -105,7 +105,7 @@ The `parallel for` is actually shorthand for two separate constructs which we ca
 
 Notice the new set of curly braces which defines a new **scope**. Scope is how OpenMP knows when to end the parallel region (or any other construct that applies to a *region* of code). In C++, loops create their own new scope inside the loop delineated by curly braces, hence why we don't have to add any new braces when using the `parallel for`; it only applies to the duration of the loop. But when using only the `parallel` construct, we have to explicitly tell the compiler where the parallel region starts and ends with curly braces.
 
-The `parallel` directive tells OpenMP that we want to parallelise the piece of code inside the following scope. What this really means is when execution reaches this parallel region, OpenMP will create a **team** of threads, allow any constructs inside the parallel region to use those threads. It then destroys those threads at the end of the parallel region. Specifically, `parallel` is an example a parallel model called **fork-join parallelism**, illustrated in the following diagram[^fork-join-source]:
+The `parallel` directive tells OpenMP that we want to parallelise the piece of code inside the following scope. What this really means is when execution reaches this parallel region, OpenMP will create a **team** of threads, allowing any constructs inside the parallel region to use those threads. It then destroys those threads at the end of the parallel region. Specifically, `parallel` is an example a parallel model called **fork-join parallelism**, illustrated in the following diagram[^fork-join-source]:
 
 ![](img/fork_join.png)
 
@@ -113,7 +113,7 @@ The `parallel` directive tells OpenMP that we want to parallelise the piece of c
 
 In short, fork-join means the program starts serially with a single thread of execution, forks into more threads when required (in OpenMP, when a `parallel` directive is encountered) and then joins those threads back into the main thread to continue serially until another fork is required.
 
-The `for` construct in this example uses the threads spawned by `parallel` by splitting the iterations of the for loop into chunks and assigning different chunks to different threads. Default behaviour can change based on the compiler and OpenMP runtime but usually the `for` construct will split the loop into as many chunks as there are threads and assign approximately the same number of iterations to each thread. So if there are 16 loop iterations to be performed by 4 threads, you can probably expect one thread to take iterations 0-3, another to take 4-7, and so on. Not all loops are this simple so we'll discuss later how we can optimise the `for` construct by specifying how the iterations are split amongst the threads.
+If we only use the `omp parallel` construct, then any code inside the parallel region will simply be executed by all threads. In order to make proper use of parallelism, we need to direct different threads to do different work (or work on different data). The `omp for` construct in this example uses the threads spawned by `omp parallel` by splitting the iterations of the for loop into chunks and assigning different chunks to different threads. Default behaviour can change based on the compiler and OpenMP runtime but usually the `for` construct will split the loop into as many chunks as there are threads and assign approximately the same number of iterations to each thread. So if there are 16 loop iterations to be performed by 4 threads, you can probably expect one thread to take iterations 0-3, another to take 4-7, and so on. Not all loops are this simple so we'll discuss later how we can optimise the `for` construct by specifying how the iterations are split amongst the threads.
 
 ### Example 1: Filling an array
 
@@ -662,7 +662,7 @@ This is often a good way to improve performance in certain sections of code wher
 ### Paralleling loops: Schedules
 
 While simple examples of parallel loops tend to be **well-balanced** in that every loop iteration takes a similar amount of time, in real codes some iterations may take longer than others. When parallelising these kinds of unbalanced loops, we can improve our parallel performance by specifying a **schedule** in a `for` construct:
-```
+```cpp
 #pragma omp parallel for schedule(static)
 for(...)
 ```
@@ -700,7 +700,7 @@ The `auto` schedule delegates the choice of schedule to either the compiler or t
 Example source: `09_schedule/` in the [examples repository][examples-repository].
 
 Let's modify example 1 to unbalance the loop:
-```
+```cpp
 int main() {
   const int N = 100'000;
   vector<double> vec(N);
@@ -805,7 +805,3 @@ for(int j=0; j<10; ++j) {
   }
 }
 ```
-
-## Does C++ have native multi-threading?
-
-The C++ standard library does provide support for multi-threaded programming but it is much more complicated to write from scratch, and rarely provides a useful benefit to HPC applications. We recommend that you look for a way to write what you need using OpenMP features first and only resort to manual threading if this is really not possible. 

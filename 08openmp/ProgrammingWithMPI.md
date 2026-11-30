@@ -496,6 +496,23 @@ Process 3 received a list starting with 0.901857
 Sorted List: 0.005706 0.022079 0.022079 0.026552 0.029033 0.029033 0.032402 0.032402 0.063318 0.073619 0.079142 ...
 ```
 
+## Checking the Message Size with MPI_Probe
+
+In the above example we know exactly how large the message that we're expecting is, because we know the size of the original list and how many processes it's been divided between. In some problems, the size of the messages that processes send is variable and can't be correctly anticipated. In this case, we can use `MPI_Probe` to get information about the message before we receive it, and then use `MPI_Get_count` to check the message size. 
+
+```cpp
+// Check the size of an incoming message
+int count;
+MPI_Status msg_status;
+MPI_Probe(source, tag, MPI_COMM_WORLD, &msg_status);
+MPI_Get_count(&msg_status, MPI_DOUBLE, count);
+
+// Allocate a buffer of the necessary size and store the data. 
+// Don't forget to deallocate it when you're done with it!
+double recv_buffer = new double[count];
+MPI_recv(recv_buffer, count, MPI_DOUBLE, source, tag, MPI_COMM_WORLD, MPI_STATUS_IGNORE);
+```
+
 ## Summary
 
 Through this example we have seen how to use the six most important methods that virtually all MPI programs must use:
