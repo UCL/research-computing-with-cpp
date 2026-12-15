@@ -329,7 +329,7 @@ int main()
 ## `std::optional`
 
 Some functions might make most sense to conceptualise as returning either a _value_ or _nothing_. Examples might be getting the first element of a list (either the first element of a list or nothing if the list is empty), or looking up a value in a key-value map (return the value if the key is in the map or nothing if it isn't). These can be handled using exceptions or error codes of course, but a special _nothing_ value can be useful sometimes to explicitly represent this value. 
-- Having a special _nothing_ value can help to avoid unitialised variables. This can happen for example when we want to assign a new variable from some function which may fail.
+- Having a special _nothing_ value can help to avoid uninitialised variables. This can happen for example when we want to assign a new variable from some function which may fail.
 - A _nothing_ value can also be very useful for class design. For example, if you have a class representing some student data, we could set a grade for a course to be either a _value_ (the mark awarded) or _nothing_ (no mark is given yet). This avoids potentially misleading data using default values. 
     - It can also be very useful for avoiding null pointers when objects need to point to other objects, but we'll discuss pointers next week! 
 - A _nothing_ value can be propagated through the rest of your calculations like any other value. If your code properly handles the _nothing_ values, this can sometimes simplify the control flow of your program by allowing all your data to go through the same pipeline. 
