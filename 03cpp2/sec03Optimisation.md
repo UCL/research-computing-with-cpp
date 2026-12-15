@@ -31,7 +31,7 @@ Compiler optimisations aim to improve execution time and/or executable size, but
 
 The GNU compiler (gcc) has a [large number of optimisation options](https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html), but for the most part one uses a smaller set of flags which enable batches of these options. These batches are selected to give you control over some of the downsides of optimisation procedures discussed above.
  
-- No flag is equivalent to `-O0`, which means that the optimisations are turned off. This results in machine code that most closely matches your C++ code as you have written it. 
+- If no optimisation level is specified, GCC defaults to `-O0`, which disables most optimisation passes and prioritises compilation speed and a predictable debugging experience. This results in machine code that most closely matches your C++ code as you have written it. 
 - `-O1` performs a basic set of optimisations for speed, skipping optimisations which tend to inflate compilation times significantly. 
 - `-O2` performs all the optimisations from `-O1` but also additional optimisations which may affect compile times more drastically, but which do not have a speed-space trade off (i.e. avoids inflating the size of the executable too much). 
 - `-O3` performs all the `-O2` optimisations and some additional ones which may impact the size of the executable. It does not turn on any optimisations which are not standards compliant. 
