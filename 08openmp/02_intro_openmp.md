@@ -17,7 +17,7 @@ for(...) {
 
 That's it! Adding just one line before a loop we want to parallelise is how simple OpenMP *can* be. Of course, OpenMP offers far more complexity than this, giving us more control over parallelism as well as introducing certain risks, but overall OpenMP is a remarkably accessible way to program for shared-memory machines and has become standard in the HPC world for this reason.
 
-An additional advantage of the directive-based approach is that it allows us to simultaneously support serial code compiled *without* OpenMP. **If we compile this code without informing the compiler we wish to use OpenMP, it will simply ignore the directives and treat it as sequential code.** 
+An additional advantage of the directive-based approach is that it allows us to simultaneously support serial code compiled *without* OpenMP. **If OpenMP is disabled, supported compilers normally ignore the OpenMP pragmas and execute the underlying code sequentially.** However, calls to OpenMP runtime functions such as `omp_get_thread_num()` require OpenMP support or a conditional serial alternative. 
 
 OpenMP is not a library or a piece of software but a *specification* which is continually evolving, with the latest 6.1 version being released in November 2026. Compiler support takes time to catch up with the specification, so new features are not always available, and not every compiler ends up supporting every feature. The core features that we are interested in on this course have been supported for many years on all major compilers. See the [OpenMP page in the GCC wiki](https://gcc.gnu.org/wiki/openmp) for details on compatibility with the current specification.
 
@@ -105,7 +105,7 @@ The `parallel for` is actually shorthand for two separate constructs which we ca
 
 Notice the new set of curly braces which defines a new **scope**. Scope is how OpenMP knows when to end the parallel region (or any other construct that applies to a *region* of code). In C++, loops create their own new scope inside the loop delineated by curly braces, hence why we don't have to add any new braces when using the `parallel for`; it only applies to the duration of the loop. But when using only the `parallel` construct, we have to explicitly tell the compiler where the parallel region starts and ends with curly braces.
 
-The `parallel` directive tells OpenMP that we want to parallelise the piece of code inside the following scope. What this really means is when execution reaches this parallel region, OpenMP will create a **team** of threads, allowing any constructs inside the parallel region to use those threads. It then destroys those threads at the end of the parallel region. Specifically, `parallel` is an example a parallel model called **fork-join parallelism**, illustrated in the following diagram[^fork-join-source]:
+The `parallel` directive tells OpenMP that we want to parallelise the piece of code inside the following scope. What this really means is when execution reaches this parallel region, OpenMP will create a **team** of threads, allowing any constructs inside the parallel region to use those threads. At the end of the parallel region, the team synchronises and the thread that entered the region continues execution. The runtime may retain worker threads for reuse rather than destroying them. Specifically, `parallel` is an example a parallel model called **fork-join parallelism**, illustrated in the following diagram[^fork-join-source]:
 
 ![](img/fork_join.png)
 
@@ -278,7 +278,8 @@ reduction(<operator> : <variables>)
 
 While it's useful to know what's available, you'll probably find yourself using only the arithmetic operators and `max` or `min`.
 
-`<variables>` can be a variable of any type *that supports the given operator*; you can list **multiple variables in a comma-separated list** if you multiple reductions with the same operator happening in the same loop. If you have reductions over different variables _and_ with different reduction operators then you can add more than one reduction clause, one after the other. Since reductions implicitly make copies of the reduction variable, if you want to use complex types you must be careful to make sure the type has copy constructors that manage any object-owned resources appropriately.
+`<variables>` can be a variable whose type is supported by that reduction. The built-in reductions support specified types; other types may need a user-defined reduction.
+You can list **multiple variables in a comma-separated list** if you multiple reductions with the same operator happening in the same loop. If you have reductions over different variables _and_ with different reduction operators then you can add more than one reduction clause, one after the other. Since reductions implicitly make copies of the reduction variable, if you want to use complex types you must be careful to make sure the type has copy constructors that manage any object-owned resources appropriately.
 
 For (much) more detailed information on the reduction clause, see [the reduction clause in the specification](https://www.openmp.org/spec-html/5.0/openmpsu107.html).
 

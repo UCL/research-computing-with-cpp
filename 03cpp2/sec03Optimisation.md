@@ -16,7 +16,7 @@ As such, to get the best out of our C++ code we need to rely to some extent on a
 
 ## Optimisation Trade Offs
 
-Code with optimisations applied will generally run faster, but there are a number of other impacts that it can also have that are worth bearing in mind when selecting appropriate optimisations to apply. 
+Compiler optimisations aim to improve execution time and/or executable size, but a particular optimisation is not guaranteed to improve a particular program. There are several other effects worth considering when selecting optimisation options.
 
 1. Executable Size. 
     - The size of the compiled code can be increased by optimisation. Although one might expect code which is optimised to also be simplified and smaller, there are many optimisations which increase the size of the resulting machine code. An example of this would be _loop unrolling_. (See below)
@@ -35,8 +35,10 @@ The GNU compiler (gcc) has a [large number of optimisation options](https://gcc.
 - `-O1` performs a basic set of optimisations for speed, skipping optimisations which tend to inflate compilation times significantly. 
 - `-O2` performs all the optimisations from `-O1` but also additional optimisations which may affect compile times more drastically, but which do not have a speed-space trade off (i.e. avoids inflating the size of the executable too much). 
 - `-O3` performs all the `-O2` optimisations and some additional ones which may impact the size of the executable. It does not turn on any optimisations which are not standards compliant. 
-- `-Og` performs some optimisations but keeps compile times short and strictly disables various optimisations that make certain structural changes to the code. This is designed for debugging so that you can step through your code line by line. 
+- `-Og` enables optimisations intended to work well with debugging. Use it with `-g` to include debugging information. Stepping through the program may still differ from following the source code exactly.
 - `-Ofast` performs aggressive optimisation on numerical code but sacrifices compliance with some standards, meaning that the result of your calculation can be affected. 
+
+The exact optimisations enabled depend on the compiler version and target architecture. Higher optimisation levels are not guaranteed to make every program faster, so compare performance using representative inputs.
 
 There are others in the documentation linked above which I would recommend that you read. It also describes in detail the optimisations that are turned on at each level. 
 
@@ -44,10 +46,10 @@ There are others in the documentation linked above which I would recommend that 
 
 As we have mentioned already, debugging optimised code can be substantially more difficult than debugging unoptimised code. Generally, optimised code should work in the same way as unoptimised code, and therefore:
 
-- Compile code without optimisations (or with `-Og`) for debugging and most development purposes other than profiling / benchmarking. 
+- Compile with `-g` and either `-O0` or `-Og` for debugging. Use an optimised build when profiling or benchmarking.
 - Turn on appropriate optimisations when compiling for actual deployment. 
 - Run your unit tests on both unoptimised and optimised code.
-    - If you have tests which pass when unoptimised but fail when optimised, then the chances are you have a bug in your code causing [**undefined behaviour**](https://en.cppreference.com/w/cpp/language/ub). 
+    - If tests pass without optimisation but fail with optimisation, investigate [**undefined behaviour**](https://en.cppreference.com/w/cpp/language/ub), such as uninitialised values or invalid memory accesses. If you have enabled relaxed floating-point options, also check whether the tests depend on arithmetic behaviour those options change.
 
 ## Some Optimisation Examples
 
@@ -185,7 +187,7 @@ For x86 we need the commands / includes:
     __m128 loaded_floats = _mm_load_ps(address);
         
     // vectorised addition, takes 2 __mm128 arguments
-    __mm128 result = _mm_add_ps(loaded_x, loaded_y);
+    __m128 result = _mm_add_ps(loaded_x, loaded_y);
 
     // store value into memory address, takes a pointer and an __mm128
     _mm_store_ps(address, result)
@@ -195,7 +197,7 @@ For x86 we need the commands / includes:
     __m256 loaded_floats = _mm256_load_ps(address);
 
     // performing a vector addition
-    __mm256 result = _mm256_add_ps(loaded_x, loaded_y)
+    __m256 result = _mm256_add_ps(loaded_x, loaded_y)
             
     //store
     _mm256_store_ps(address, result);
@@ -208,7 +210,7 @@ for ARM we need the commands / includes:
 
     // Load data: takes a pointer to the first of the four floats
     // float32x4_t is for 4 floats i.e. 128 bit
-    float32x4_t loaded_floats = vld1q_f32(addres);
+    float32x4_t loaded_floats = vld1q_f32(address);
         
     // Vectorised add: takes 2 float32x4_t type arguments
     float32x4_t result = vaddq_f32(loaded_x, loaded_y);
@@ -220,7 +222,7 @@ for ARM we need the commands / includes:
 
 ### Function Inlining 
 
-Function calls also have overheads, since we must look up the function, create a new stack frame for the function's scope, and return from the function. This can be avoided by function inlining, which effectively replaces a function call with the code for that function. (This is a similar process to the loop unrolling we saw earlier.) This can have a number of [pros and cons which are discussed here](https://cplusplus.com/articles/G3wTURfi/), with the main down sides having to do with executable size and bloating function code which can itself cause performance issues. As a result, inlining isn't done manually (we generally can't _force_ a compiler to inline a function; there are keywords to encourage inlining but these are not guaranteed), and the compiler will decide whether a function should be inlined for a given function call. This can be influenced by a number of flags 
+Function calls can involve overhead from passing arguments, preserving execution state and transferring control to and from the function. This can be avoided by function inlining, which effectively replaces a function call with the code for that function. (This is a similar process to the loop unrolling we saw earlier.) This can have a number of [pros and cons which are discussed here](https://cplusplus.com/articles/G3wTURfi/), with the main down sides having to do with executable size and bloating function code which can itself cause performance issues. Compilers normally decide which calls to inline. The C++ `inline` keyword does not require the compiler to inline a call, and functions without that keyword may still be inlined. This can be influenced by a number of flags 
 
 - `-fno-inline`: default for non optimised code, does not inline functions unless explicitly marked. 
 - `-finline-functions`: consider all functions for inlining. (Does not mean that all functions are inlined!)
@@ -239,8 +241,8 @@ In general, you shouldn't worry too much about how optimised objects like these 
 
 As discussed in the notes on basic types, floating point arithmetic is imprecise in some important ways:
 
-- it is not associative, so `a + (b + c)` $\neq$ `(a + b) + c`,
-- multiplication is not distributive over addition, so `a*(b + c)` $\neq$ `a*b + a*c`,
+- Addition is not associative in general: `a + (b + c)` can differ from `(a + b) + c`.
+- Multiplication is not distributive over addition in general: `a*(b + c)` can differ from `a*b + a*c`.
 - addition and subtraction operations can introduce substantial rounding errors under certain conditions, for example adding a very small number to a very large number.
 
 This has significant consequences for the optimisation of floating point arithmetic.
@@ -279,7 +281,7 @@ This program clearly doesn't need to do any work at run-time in order to assign 
 
 ### Constant Expression Syntax
 
-A variable or a function can be declared as a constant expression using `constexpr`. For example:
+`constexpr` has related but different roles for variables and functions. A `constexpr` variable must have a constant-expression initialiser. A `constexpr` function can be evaluated as part of a constant expression, but can also be called at runtime. For example:
 
 ```cpp
 constexpr int add(int a, int b)
@@ -297,7 +299,7 @@ int main()
 }
 ```
 
-The initialization of `x` is essentially equivalent to `const x = 5` in this case. There is an additional restriction on `constexpr` compared to `const` however, which is that the initialisation of a `const` variable can happen at runtime, and depend on the run-time state, since a `const` variable just means that its value cannot change after it has been declared. One the other hand, the initialisation of a `constexpr` variable must be able to be performed at compile time.  
+The initialization of `x` is essentially equivalent to `const int x = 5` in this case. There is an additional restriction on `constexpr` compared to `const` however, which is that the initialisation of a `const` variable can happen at runtime, and depend on the run-time state, since a `const` variable just means that its value cannot change after it has been declared. One the other hand, the initialisation of a `constexpr` variable must be able to be performed at compile time.
 
 The use of `constexpr` for the function `add` enforces that this function can be evaluated on compile time and will not rely on any runtime information as long as the arguments are known at compile time. This means that the variable assignment for `y` can be evaluated at compile time; the compiler will simplify `add(x, 18)` to `23` and simply assign the value to `y` without ever calling the function when the program is run.
 
@@ -309,7 +311,7 @@ Not all computations can be done at compile-time, and therefore there are a numb
     - You can _write_ a `throw` statement in a `constexpr` function but if the `throw` statement is reached during the compile time evaluation you will get a compiler error. This is useful because it will warn you if there is an error case in a compile-time evaluation, and because you can also call `constexpr` functions at run-time as well which can then handle the exception. 
 - A `constexpr` function cannot include uninitialised variables (e.g. `int z;`).
 - A `constexpr` function cannot declare `static` variables, since they require maintaining a state between function calls. 
-- A `constexpr` function cannot call a non-`constexpr` function. This includes things like dynamic memory allocation with `new`. However since a `constexpr` function can call other `constexpr` functions, you can also write a _recursive_ `constexpr` function!
+- During compile-time evaluation, execution must not reach a call to a non-`constexpr` function. Such calls may appear on branches that are not taken during that evaluation. In C++17, executed new and delete expressions are also excluded from constant expressions. However since a `constexpr` function can call other `constexpr` functions, you can also write a _recursive_ `constexpr` function!
 - A `constexpr` function cannot declare a _non-literal_ type variable. [Literal types](https://en.cppreference.com/w/cpp/language/constant_expression.html#Literal_type) need to fulfil a variety of conditions, in essence they are simple types that can be worked with at compile time, so they must be able to be constructed using a `constexpr`, have trivial destructors (no custom destructor logic needs to be called), and not contain member variables of non-literal types. An example of a non-literal type is `std::vector` since it has non-trivial destruction logic (heap memory deallocation), but `std::array` _is_ a literal type since its size is known at compile time and so it can be stack-allocated and doesn't require any specialised destruction logic.
 - A `constexpr` variable must be a literal type, and must be initialised by a constant expression e.g. a call to a `constexpr` function with argument _known at compile time_ (e.g. an explicit number like `2.4` or a `const`/`constexpr` variable known at compile-time).
 
@@ -356,7 +358,7 @@ int main()
     return 0;
 }
 ```
-Notice that we can only initialise a `constexpr int` variable with a call to `factorial` if the **argument is `const` and the function evaluation does not `throw`**. If we initialise a non-`const` variable using `factorial` then it will be treated as a runtime expression and so these conditions don't apply. 
+A `constexpr` variable requires a constant-expression initialiser. Here, `x` is usable because it is a `const int` initialised with a constant expression; `y` is not. Literal arguments such as `5` are also permitted, but a `const` variable initialised from runtime input would not be. Reaching the `throw` prevents constant-expression initialisation. When a call is not required to be a constant expression, the function may execute at runtime, although the compiler may still precompute suitable calls.
 
 ### Other Uses of Constant Expressions
 
@@ -375,6 +377,8 @@ objdump -d <myexe> >> <output_file>
 ```
 
 to convert the contents of the executable into a human readable assembly code. 
+
+### x86-64 assembly in AT&T syntax
 
 In order to understand assembly code, we need a basic understanding of [the registers on our CPU](https://en.wikibooks.org/wiki/X86_Assembly/X86_Architecture) and [some typical assembly instructions](https://flint.cs.yale.edu/cs421/papers/x86-asm/asm.html). Values are also written as [hexadecimals](https://en.wikipedia.org/wiki/Hexadecimal) with the prefix `0x`. 
 
@@ -456,7 +460,7 @@ If I optimise my code however, my loop can look quite different:
 - The loop condition is evaluated at the end of the first iteration, and now compares the value in the `%rax` (64-bit accumulator) register with the value `0x190` (400). 
 - `jne    11e0 <main+0xa0>` jumps back to the start of the loop if the values in these are not equal. 
 - The value in `%rax` which represents the loop iteration variable is now advanced by `0x10` (16), resulting in 25 iterations. This is what we might expect given that we are using an SIMD register which can handle 4 32-bit integers at a time. 
-    - Note that although I have multiple SIMD registers, I can still only perform one instruction at a time, which means I can't do more than 4 integer additions at once. 
+    - Each packed-add instruction shown performs four 32-bit integer additions. A CPU may also execute multiple independent instructions concurrently.
 - We're now making use of SIMD instructions like `movdqa`, `paddd`, and `movaps` for _packed integers_ i.e. multiple integers stored as one string of data.
     - Note that compiled programs will often use the vectorised registers `xmm_` and `ymm_` for sequential floating point arithmetic as well as vectorised arithmetic, so you need to look out specifically for the vectorised arithmetic instructions rather than just what registers are being used. 
 
