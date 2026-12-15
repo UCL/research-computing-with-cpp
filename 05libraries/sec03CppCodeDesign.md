@@ -57,7 +57,7 @@ When faced with writing code that one knows needs to be efficient, it is common 
 - Consider the expected problem size, suitable algorithms and memory requirements from the outset. However, avoid spending time tuning individual operations until measurements show that they matter. A clear implementation provides a useful starting point for checking correctness and measuring improvements.
 - Optimised code can become unintuitive and therefore harder to understand for other developers. This also makes maintenance harder, especially if it is not obvious what can and can't be changed without breaking the optimisation benefits! 
 - Highly optimised code may not be portable, as code may be optimised for specific platforms, architectures, or even individual machines.
-- KISS (Keep It Simple, Stupid) is a good principle for first drafts: focus on writing _correct_, understandable code first. 
+- "Keep It Simple" is a good principle for first drafts: focus on writing _correct_, understandable code first. 
 - Measure performance to find your bottlenecks: don't waste time optimising parts of your program that only make up a tiny fraction of your runtime (or memory). A substantial fraction of your runtime is often concentrated in a small part of the program which can be effectively optimised. **Profile your program and prioritise high-impact optimisations first.** 
 - Measurements should use representative inputs and problem sizes. Measure a build with compiler optimisation enabled: otherwise you may spend time fixing costs the compiler would already remove.
 - Continue measuring performance to check that you are making an impact on your runtime / memory usage.
