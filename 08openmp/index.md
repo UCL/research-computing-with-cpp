@@ -1,5 +1,5 @@
 ---
-title: "Week 8: Performance Programming"
+title: "Week 8: Introduction to Parallel Programming Models"
 ---
 
 ## Week 8: Overview

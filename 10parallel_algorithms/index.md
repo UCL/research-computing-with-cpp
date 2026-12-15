@@ -9,3 +9,8 @@ This week we'll take a look at how we understand the scaling of serial and paral
 1. [Complexity](sec01Complexity.html)
 2. [Work Depth Models](WorkDepth.html)
 3. [Program Analysis](ProgramAnalysis.html)
+4. [Common Data-Structures](DataStructures.html)
+    - Random Access Arrays
+    - Linked Lists
+    - Binary Search Trees
+    - Hash Tables
