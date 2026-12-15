@@ -26,19 +26,19 @@ But what if our function needs to be plotted? Or what if our function is not eas
 
 If we have an algorithm to calculate outputs from inputs, this can be represented directly as a function in the programming language. Most modern programming languages, including both Python and C++, provide ways of passing functions around like data: in C++ we have _function pointers_, _lambda expressions_, and _callable objects_. The various ways of handling functions in C++ can all be wrapped in the standard library type `std::function`, which we'll cover in this course. 
 
-As a concrete example, suppose we want to write a function called `filter` that takes a list of integers and an arbitrary function $f: \mathbb N \rightarrow \mathbb B$ and returns a new list of all the elements $x$ where $f(x) = \text{True}$. We need a way of modelling an arbitrary function $f$ from integers to bools, for example to find all the even elements of a list. In Python the implementation could look like this:
+As a concrete example, suppose we want to write a function called `filter_values` that takes a list of integers and an arbitrary function $f: \mathbb N \rightarrow \mathbb B$ and returns a new list of all the elements $x$ where $f(x) = \text{True}$. We need a way of modelling an arbitrary function $f$ from integers to bools, for example to find all the even elements of a list. In Python the implementation could look like this:
 
 ```python
-def filter(list_in, f):
+def filter_values(list_in, f):
     return [x for x in list_in if f(x)]
 
 is_even = lambda x: (x%2) == 0
 
 l1 = [1,2,3,4,5]
-l2 = filter(l1, is_even)
+l2 = filter_values(l1, is_even)
 ```
 
-In `filter`, `f` is an argument that is an arbitrary function which, applied to an element of the list, returns true or false. `is_even` is a _lambda expression_, which defines a function that checks if the input `x` is even. When we pass `is_even` into `filter` along with a list, we get the list of even elements back, but `filter` is very general because it will work for whatever function we decide to pass in takes integers and returns bools. 
+In `filter_values`, `f` is an argument that is an arbitrary function which, applied to an element of the list, returns true or false. `is_even` is a _lambda expression_, which defines a function that checks if the input `x` is even. When we pass `is_even` into `filter_values` along with a list, we get the list of even elements back, but `filter_values` is very general because it will work for whatever function we decide to pass in takes integers and returns bools. 
 
 The equivalent fragment in C++ would look like this:
 
@@ -49,7 +49,7 @@ The equivalent fragment in C++ would look like this:
 using std::vector;
 using std::function;
 
-vector<int> filter(const vector<int> &list_in, function<bool(int)> f)
+vector<int> filter_values(const vector<int> &list_in, function<bool(int)> f)
 {
     vector<int> output;
     for (auto x : list_in)
@@ -67,13 +67,13 @@ int main()
     auto is_even = [](int x){return x%2 == 0;};
 
     vector<int> l1{1, 2, 3, 4, 5};
-    vector<int> l2 = filter(l1, is_even);
+    vector<int> l2 = filter_values(l1, is_even);
 
     return 0;
 }
 ```
 
-Don't worry about the C++ syntax too much right now; the extra details will be explained as the course unfolds and is mostly there to support C++'s more rigorous programming style when it comes to types. It's more important to note that the structure is still the same: we have a lambda expression `is_even` which is a function that can be called that takes an integer and returns a Boolean; it is passed to a function `filter` that takes a list of elements and an arbitrary function `f` and applies `f` to each element to determine which will be added to the output list. 
+Don't worry about the C++ syntax too much right now; the extra details will be explained as the course unfolds and is mostly there to support C++'s more rigorous programming style when it comes to types. It's more important to note that the structure is still the same: we have a lambda expression `is_even` which is a function that can be called that takes an integer and returns a Boolean; it is passed to a function `filter_values` that takes a list of elements and an arbitrary function `f` and applies `f` to each element to determine which will be added to the output list. 
 
 ## Sampled Functions as Lists/Vectors
 

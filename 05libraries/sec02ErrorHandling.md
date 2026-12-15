@@ -279,11 +279,11 @@ There are some other ways of handling errors that are worth being aware of outsi
 
 ## Return Codes
 
-Return codes are common in programming languages like C which do not have exceptions, and so will be frequently encountered by C++ programmers when using libraries built in C. (C is a very common languages library because C has become the lingua franca of programming languages, with most popular languages having a way to interface with C code.) 
+Return codes are common in programming languages like C which do not have exceptions, and so will be frequently encountered by C++ programmers when using libraries built in C. (C is a very common language to encounter in libraries because C has become the lingua franca of programming languages, with most popular languages having a way to interface with C code. Even if the library that you want to use is not written in C, you may well find that there is a C interface to make it callable across languages.) 
 
 The return codes approach can also be useful in its own right in C++, when we don't want to interrupt the program flow in the same way, or when errors are common and the exception overhead starts to become high. High frequencies of exceptions can cause particular problems for multi-threaded programming (you can read about [an example here](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2022/p2544r0.html) if you are interested).
 
-In the return code approach, you define a function as returning an `int`, and the convention is to return `0` for a successful execution. Any other number encodes an error of some kind, and you can thus assign different meanings to different integers. Because we've used the return value to report success/failure, the meaningful output of the function is placed into a mutable argument (reference or pointer). This is one of the disadvantages of this approach, as it obsfuscates the logical structure of the function. 
+In a return-code approach, a function returns a value indicating whether it succeeded. One common convention uses an integer, with `0` indicating success and other values identifying different errors. The caller must check the result before continuing. If the function also needs to produce data, a common approach is to place that data in an output argument passed by reference or pointer. Always check the library's documentation, since conventions differ.
 
 Consider this example for getting the first element of a vector (which may be empty):
 ```cpp
@@ -292,7 +292,7 @@ Consider this example for getting the first element of a vector (which may be em
 
 using std::vector;
 
-int head(vector<int> v, int &x)
+int head(const vector<int>& v, int &x)
 {
     if(v.empty())
     {
@@ -309,7 +309,7 @@ int main()
 {
     vector<int> v{5, 9, 4, 3};
     int x;
-    if(!head(v, x))
+    if(head(v, x) != 0)
     {
         std::cout << "It was empty." << std::endl;
     }
@@ -329,7 +329,7 @@ int main()
 ## `std::optional`
 
 Some functions might make most sense to conceptualise as returning either a _value_ or _nothing_. Examples might be getting the first element of a list (either the first element of a list or nothing if the list is empty), or looking up a value in a key-value map (return the value if the key is in the map or nothing if it isn't). These can be handled using exceptions or error codes of course, but a special _nothing_ value can be useful sometimes to explicitly represent this value. 
-- Having a special _nothing_ value can help to avoid unitialised variables. This can happen for example when we want to assign a new variable from some function which may fail.
+- Having a special _nothing_ value can help to avoid uninitialised variables. This can happen for example when we want to assign a new variable from some function which may fail.
 - A _nothing_ value can also be very useful for class design. For example, if you have a class representing some student data, we could set a grade for a course to be either a _value_ (the mark awarded) or _nothing_ (no mark is given yet). This avoids potentially misleading data using default values. 
     - It can also be very useful for avoiding null pointers when objects need to point to other objects, but we'll discuss pointers next week! 
 - A _nothing_ value can be propagated through the rest of your calculations like any other value. If your code properly handles the _nothing_ values, this can sometimes simplify the control flow of your program by allowing all your data to go through the same pipeline. 
@@ -350,11 +350,15 @@ using std::nullopt;
 
 optional<int> head(const vector<int> &v)
 {
-    return v.size() > 0 ? optional<int>(v[0]) : nullopt;
+    if (v.empty())
+    {
+        return nullopt;
+    }
+    return v[0];
 }
 
 
-// This function defines the << operator for streaming an std::option
+// This function defines the << operator for streaming an std::optional
 // to an output stream such as std::cout.  
 std::ostream& operator<<(std::ostream &os, optional<int> x)
 {
@@ -372,7 +376,7 @@ std::ostream& operator<<(std::ostream &os, optional<int> x)
 int main()
 {
     vector<int> v1{5,9,4,3};
-    optional<int> x = head(v);
+    optional<int> x = head(v1);
     
     vector<int> v2;
     optional<int> y = head(v2);
@@ -382,36 +386,55 @@ int main()
     return 0;
 }
 ```
+
 The output for this program will be
+
 ```
 5, nothing
 ```
+
+Note that calling `x.value()` when `x` is `nullopt` will cause an exception to be thrown, so you must remember to check whether a value exists before trying to access it. You can use `if(x)` as above, or `if(x.has_value())` to do this.
 
 ## Using types to forbid errors
 
 It is sometimes possible to exclude the possibility of certain kinds of errors by making use of the type system. 
 
-Take for example the factorial function, which is only defined for $n >= 0$. One approach is to accept general integers and check for errors:
-```cpp
-int factorial(int n)
-{
-    if(n < 0)
-    {
-        throw std::logic_error("Factorial is undefined for n < 0"); 
-    }
-    ...
-}
-```
-but we can eliminate this possibility entirely by using an unsigned integer type such as `uint` which is always greater than 0:
-```cpp
-uint factorial(uint n)
-{
-    ...
-}
-```
-Sometimes it is necessary (or, at least, more convenient) for us to have a function like `factorial` which takes an `int` rather than `uint` and checks for errors. We may need to pass in a variable that we can't guarantee is non-negative or the variable needs to hold different values at different times including negative values. However, where possible and reasonable, it's a good idea to use restrictive types to enforce properties that you want.
+Consider for example the dot product of a vector (in the mathematical sense). The following implementation can cause bugs:
 
-- `uint` and `size_t` are unsigned types that can't be less than 0, so can be useful for mathematical functions which take non-negative integers. 
+```cpp
+double dotProd(vector<double> v1, vector<double> v2)
+{
+    double prod = 0;
+    for(size_t i = 0; i < v1.size(); i++)
+    {
+        prod += v1[i] * v2[i];
+    }
+    return prod;
+}
+```
+
+This implementation is buggy because the size of `v1` and `v2` can be different. This can cause memory access errors in the code if the size of `v2` is smaller than `v1`, which is extremely dangerous; on a more conceptual level this function is a poor representation of the concept of a dot product because it should only be defined for vectors of the same size. 
+
+It is possible to address this problem using exception handling, but for a routine that may be called frequently the error checking and handling overheads could be large, and it is better to have a guarantee from the compiler that the problem can never arise in the first place. We can do this if we change our representation to `std::array`.
+
+```cpp
+template<size_t N>
+double dotProd(array<double, N> v1, array<double, N> v2)
+{
+    double prod = 0;
+    for(size_t i = 0; i < N; i++)
+    {
+        prod += v1[i] * v2[i];
+    }
+    return prod;
+}
+```
+
+Using this representation we guarantee that `v1` and `v2` are the same size, there are no invalid memory accesses, and the implementation is coherent with our understanding of a dot product. Having this funciton be templated means that this can be enforced for vectors of arbitrary size, which keeps our code flexible. 
+
+Sometimes it may be necessary (or, at least, more convenient) for us to have a function like `dotProd` which does take a less safe type, like `vector` or C-style arrays, rather than `array` and checks for errors. We may need to pass in variables that we can't guarantee at compile time are compatible, or vectors that change their length over the course of the program but which we expect to match in length at the time of this function call. However, where possible and reasonable, it's a good idea to use restrictive types to enforce properties that you want.
+
+- `unsigned int` and `size_t` are unsigned types that can't be less than 0, so can be useful for mathematical functions which take non-negative integers. Beware of implicit conversions between signed and unsigned types though, which can radically alter values. Be sure to turn on warnings (and preferably have the compiler treat them as errors) if you want to take this strategy. 
 - `std::array` variables have their size determined at compile time, so there is no need to check their length as you do with `std::vector`. 
 
 Defining our own classes can also help us to avoid errors. If you write your class' internal logic so that certain properties are always true, then you don't have to check for them in the functions that you pass those objects to. Remember to test those classes thoroughly though! 

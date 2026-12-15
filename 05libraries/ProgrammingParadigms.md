@@ -191,7 +191,7 @@ Writing pure functions has some drawbacks: for example it makes sense to update 
 A recursive function is a function which calls itself as part of its definition. In order to terminate, there needs to be some _base case_ or condition which is met so that it stops calling itself. For example:
 
 > ```cpp
-> constexpr uint factorial(uint n)
+> constexpr unsigned int factorial(unsigned int n)
 > {
 >     return n == 0 ? 1 : n * factorial(n-1);
 > }
