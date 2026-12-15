@@ -134,12 +134,12 @@ public:
 
     void insert(T x)
     {
-        for(std::size_t i =0; i < list.size(); i++)
+        for (auto it = list.begin(); it != list.end(); ++it)
         {
-            T& y = lsit[i];
-            if(x <= y)
+            if(x <= (*it))
             {
-                list.insert(i, x);
+                list.insert(it, x);
+                return;
             }
         }
 
@@ -149,7 +149,11 @@ public:
 
     void remove(std::size_t i)
     {
-        list.erase(i);
+        if(i >= list.size())
+        {
+            throw std::out_of_range("Sorted list index " + std::to_string(i) + " is out of range.");
+        }
+        list.erase(list.begin() + i);
     }
 
     T find(T x) const
