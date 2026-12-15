@@ -44,7 +44,7 @@ There are others in the documentation linked above which I would recommend that 
 
 As we have mentioned already, debugging optimised code can be substantially more difficult than debugging unoptimised code. Generally, optimised code should work in the same way as unoptimised code, and therefore:
 
-- Compile code without optimisations (or with `-Og`) for debugging and most development purposes other than profiling / benchmarking. 
+- Compile with `-g` and either `-O0` or `-Og` for debugging. Use an optimised build when profiling or benchmarking.
 - Turn on appropriate optimisations when compiling for actual deployment. 
 - Run your unit tests on both unoptimised and optimised code.
     - If you have tests which pass when unoptimised but fail when optimised, then the chances are you have a bug in your code causing [**undefined behaviour**](https://en.cppreference.com/w/cpp/language/ub). 
