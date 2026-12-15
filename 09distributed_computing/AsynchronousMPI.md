@@ -64,7 +64,7 @@ In order to implement this kind of asynchronous strategy we need to introduce so
 
 We might implement this inside a loop as follows:
 
-```
+```cpp
 while(!complete)
 {
     // do work for this iteration

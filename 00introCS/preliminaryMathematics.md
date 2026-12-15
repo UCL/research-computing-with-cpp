@@ -15,6 +15,7 @@ You should understand:
 - The meaning of _associative_ and _commutative_ operations.
 - Sum notation $\sum_{i = 0}^{N} x_i = x_0 + x_1 + ... + x_N$.
 - Product notation $\prod_{i=0}^{N} x_i = x_0 \times x_1 \times ... \times x_N$. 
+- Modular arithmetic, and the notation $n (\text{mod}\,m)$ for $n$ modulo $m$. 
 
 ## Sets and Functions
 
@@ -69,11 +70,13 @@ You should understand:
   - variance,
   - standard deviation.
 
-## Vectors and Matrices
+## Geometry, Vectors, and Matrices
 
 You should understand:
 
-- What a vector and a matrix are.
+- The concepts of a vector, a matrix, a vector space, and their dimensions.
+- How to calculate the magnitude of a vector. 
+- The concept of a unit vector $\hat v$ and how to calculate it.
 - Vector addition / subtraction.
 - Vector dot product $v \cdot w$ and how to calculate it.
 - Matrix addition / subtraction.

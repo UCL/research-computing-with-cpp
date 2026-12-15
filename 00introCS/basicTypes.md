@@ -63,3 +63,17 @@ Containers are important to most programming languages; almost all programmers w
 - `std::vector<T>`: a type for storing arbitrary numbers of elements of type `T`.
 - `std::map<A, B>`: a type for storing key-value pairs where keys are unique and have type `A` and values have type `B`.
 
+## C++ Types and Classes You **Must** Learn
+
+For your examinations (and general programming practice!) you must remember and be able to use at minimum the following list of fundamental types and standard library classes. You may want to come back to this section at the end of the course!
+
+- Integral types: `int`, `unsigned int`, `size_t`, `long`, `unsigned long`
+- Boolean type: `bool`
+- Floating point types: `float`, `double`
+- Text: `char`, `char*`, `string`
+- Array types, including nested arrays: `T*`, `T[]`, `array<T, N>`, `vector<T>` and nested variants 
+- Pointer types: `T*`, `weak_pointer<T>`, `shared_pointer<T>`, `unique_pointer<T>`
+- Optional type: `optional<T>`
+- Function types: `function<T0(T1 ...)>`
+- Map (associative array) types: `map<T1, T2>`, `unordered_map<T1, T2>`
+- Exception types: `exception`, `runtime_error`, `logic_error`, `domain_error`
