@@ -16,7 +16,7 @@ As such, to get the best out of our C++ code we need to rely to some extent on a
 
 ## Optimisation Trade Offs
 
-Code with optimisations applied will generally run faster, but there are a number of other impacts that it can also have that are worth bearing in mind when selecting appropriate optimisations to apply. 
+Compiler optimisations aim to improve execution time and/or executable size, but a particular optimisation is not guaranteed to improve a particular program. There are several other effects worth considering when selecting optimisation options.
 
 1. Executable Size. 
     - The size of the compiled code can be increased by optimisation. Although one might expect code which is optimised to also be simplified and smaller, there are many optimisations which increase the size of the resulting machine code. An example of this would be _loop unrolling_. (See below)
