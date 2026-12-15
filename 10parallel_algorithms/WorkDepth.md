@@ -28,7 +28,7 @@ In this circuit diagram we can see, for example:
 
 We can use these ideas to define two important quantities for parallel algorithms:
 - **Work** ($W$) is the total number of computations that need to be done.
-- **Depth** ($D$) is the length of the longest chain of computations, and represents how much of our algorithm must still happen in serial _even with infinite processors_.  
+- **Depth** ($D$), also called _span_, is the length of the longest chain of computations, and represents how much of our algorithm must still happen in serial _even with infinite processors_.  
 
 As we saw when looking at computational complexity, the actual amount of time taken and work done will depend on the time to do each of these computational steps. 
 
@@ -42,11 +42,13 @@ Let's look at some concrete examples to understand what we mean. We will look at
 
 Map applies a (pure) function to every element of a list:
 
-$\text{map} (f,  [x_0, ..., x_n]) = [f(x_0), ..., f(x_n)]$.
+$\text{map} (f,  [x_0, ..., x_{n-1}]) = [f(x_0), ..., f(x_{n-1})]$.
 
 We can see that every element of the output is independent of every other, since each only depends on one element of input. 
 
 ![image](images/MapCircuit.png)
+
+Assume that each application of $f$ takes constant work and depth, independent of the list length.
 
 - $W \in O(n)$
     - The work is just proportional to the number of elements because we do one computation per element. 
@@ -79,8 +81,12 @@ for(const auto &x : v)
 If there is a loop dependency here, then why are we able to parallelise this loop using a reduction clause? 
 
 The trick is that our binary operator is (approximately) **associative**[^associativity].
-- This means we can change the order that we apply the operator.
-- We can't change the order of the elements in the list though; that's _commutativity_. 
+- Associativity lets us change the grouping:
+  $$
+    (a\oplus b)\oplus c=a\oplus(b\oplus c).
+  $$
+- It does not necessarily let us swap the operands. That requires _commutativity_.
+- OpenMP reductions do not generally guarantee the original order of combination, so an order-sensitive operation needs particular care.
 
 [^associativity]: As we have already seen, floating point computation is **not** strictly associative for operations like `+` or `*`. This means that parallelising a sum or product of a list of floating point values can change the result of the sum, and you may even get slightly different results each time you run it depending on how the work is divided amongst threads at runtime. 
 
@@ -101,8 +107,8 @@ We can also see as we move down the tree that we have fewer operations to do in 
 
 
 > You may also see `foldl` and `foldr`. These are variations for non-associative operators:  
-$\text{foldl} \, (\bigoplus, [x_0, x_1, ..., x_n]) = (...((x_0 \bigoplus x_1) \bigoplus x_2) \bigoplus ... \bigoplus x_n) $  
-$\text{foldr} \, (\bigoplus, [x_0, x_1, ..., x_n]) = (x_0 \bigoplus (x_1 \bigoplus (x_2 \bigoplus (... \bigoplus x_n)))...) $  
+$\text{foldl} \, (\bigoplus, [x_0, x_1, ..., x_{n-1}]) = (...((x_0 \bigoplus x_1) \bigoplus x_2) \bigoplus ... \bigoplus x_{n-1}) $  
+$\text{foldr} \, (\bigoplus, [x_0, x_1, ..., x_{n-1}]) = (x_0 \bigoplus (x_1 \bigoplus (x_2 \bigoplus (... \bigoplus x_{n-1})))...) $
 These data dependencies don't parallelise well because the order of application of the binary operator is fixed! 
 
 ## Scan

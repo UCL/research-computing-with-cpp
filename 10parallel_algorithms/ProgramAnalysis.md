@@ -10,19 +10,21 @@ We've discussed earlier in this course the importance of maintaining safety prop
 
 We've seen invariants a few times in this course already, but we haven't discussed in detail how we determine that a class does satisfy an invariant, and how this relates to the model of computation that we are using in C++[^formalsemantics].
 
-[^formalsemantics]: It's important to understand that the C++ language is under-specified, and therefore has a number of sources of _undefined behaviour_. We will assume in this section the absence of undefined behaviour; if undefined behaviour is present in the program, we technically cannot reason about the program at all. Furthermore, a fully formal approach to this topic would require a mathemetically formal semantics of the language in question, which doesn't really exist for C++. Nevertheless, we by now understand the execution of C++ well enough to know how it is handling our variables, and therefore can make an _argument_ (but not a _proof_) that an invariant is preserved. 
+[^formalsemantics]:  We use a simplified model of C++ execution rather than developing a fully formal account of the language. Our arguments must respect the language rules: in particular, we must avoid undefined behaviour such as signed integer overflow or invalid memory access. Checking that operations are defined is therefore part of establishing correctness.
 
 ### State Spaces
 
 For our purposes the **state** of a program at any point can be taken to be the value of all variables and data stored in all allocated memory in the program. The **state space** is the set of all possible states. We will write the state space as $\Sigma$, and a state as $\sigma \in \Sigma$. As you can imagine, for a large and complex program the states, and the state space, can be extremely large! Furthermore, for an _imperative language_ (like C++, see week 5 on Programming Paradigms) any line of code can in principle modify the state, and reasoning about what's going on in programs is in general extremely difficult. 
 
-One of the advantages of the object oriented programming paradigm is that is divides the state into smaller components. If we want to reason about objects of a given class, we only need to worry about the object's state space, rather than the program state space. An object's state space is determined by the value of all the member variables of that class, along with any additional memory/resources that it allocates. OOP helps us simplify further by restricting access to the variables that make up this state space: if we make all of our data private then **the only way to modify the state of an object is through its public interface**.
+One of the advantages of the object oriented programming paradigm is that is divides the state into smaller components. Encapsulation can let us reason about an object using a smaller part of the program’s state, provided that changes to the relevant data are controlled. Shared resources and pointers or references that allow external modification can complicate this reasoning. An object's state space is determined by the value of all the member variables of that class, along with any additional memory/resources that it allocates. OOP helps us simplify further by restricting access to the variables that make up this state space: Private data helps us control how an object is modified, provided we do not expose other ways to change that data, such as mutable references or pointers to its storage.
 
 ### State Conditions
 
-We can write a condition on a state as a logical formula $P(\sigma)$. For example, suppose we define a class that stores an array $\vec v$ of size $N$, so that the state is defined as $\sigma = (\vec v, N)$. We could have the condition that this array is sortedl if we were to write this out more formally, we might write:
+We can write a condition on a state as a logical formula $P(\sigma)$. For example, suppose we define a class that stores an array $\vec v$ of size $N$, so that the state is defined as $\sigma = (\vec v, N)$. We could have the condition that this array is sorted if we were to write this out more formally, we might write:
 
-$P(\sigma) \equiv \forall i,j \in [0,N). i < j \implies \vec v_i \le \vec v_j$.
+$$
+P(\sigma) \equiv \forall i,j \in [0,N). i < j \implies \vec v_i \le \vec v_j
+$$.
 
 You will not be expected to write out conditions in logical form in this way, but you do need to understand what is written here. This states that for all values of $i$ and $j$ that are greater than or equal to 0 and less than $N$ (i.e. all valid indices of the vector $\vec v$) then if $i$ is less than $j$ the value in the vector at index $i$ is less than or equal to the value in the vector at index $j$ (sorted from least to greatest). 
 
@@ -38,6 +40,8 @@ When dealing with an individual object the set of possible commands that can ind
 - The assignment operator can overwrite private variables. This is also a member function, but it is easy to overlook because its implementation is usually defined by default.
 
 Provided that your relevant data is well protected we therefore **only have to concern ourselves with the action of member functions** to show that a class maintains an invariant when state transitions are applied. 
+
+A class invariant normally holds after successful construction and at the entry and exit of public operations. A member function may temporarily break it while updating the object, provided it restores the invariant before returning or otherwise exposing the object to callers. We must also consider the state left behind if an operation throws an exception.
 
 ### Arguments of Invariance
 
@@ -73,17 +77,17 @@ class Ball
     }
 
     std::array<double, 3> position;
-    double getRadius(){return radius;}
-    double getMass(){return mass;}
-    double getDensity(){return density;}
+    double getRadius() const { return radius; }
+    double getMass() const { return mass; }
+    double getDensity() const { return density; }
 
-    double setRadius(double r)
+    void setRadius(double r)
     {
         radius = r;
         setDensity();
     }
 
-    double setMass(double m)
+    void setMass(double m)
     {
         mass = m;
         setDensity();
@@ -105,7 +109,7 @@ The state is defined by four variables, $\sigma = (r, m, \rho, \vec p)$. Physica
 
 $\rho = \frac{3m}{4 \pi r^3}$
 
-up to double floating point precision. We can make the following argument that our class preserves this invariant:
+The stored density is calculated from the current mass and radius using floating-point arithmetic. Agreement with the mathematical formula is subject to rounding and the stated numerical assumptions.  We can make the following argument that our class preserves this invariant:
 
 1. We show that the initial states satisfy the invariant. The contructor can take any position, mass, and radius, so $r$ and $m$ can be set arbitrarily after construction. However, we call `setDensity` in the constructor, so $\rho$ is correctly set satisfying the invariant when the constructor completes. 
 2. Now we need to show that all public members preserve the invariant.
@@ -182,7 +186,7 @@ For example, suppose that we have a class called `MonotonicInt`. The state of th
 
 $z = n \implies z^\prime \ge n$.
 
-This property means that if the our `MonotonicInt` holds a value $z = n$, then any state that it can transition to must hold a state at least as large as $n$ (i.e. its value can only increase or stay the same, never decrease). 
+This is a property of transitions between states, rather than a condition on one state in isolation. This property means that if the our `MonotonicInt` holds a value $z = n$, then any state that it can transition to must hold a state at least as large as $n$ (i.e. its value can only increase or stay the same, never decrease).
 
 We can show that this property is maintained by showing that for all allowable transitions defined by the class interface, the member variable $i$ never decreases.
 
@@ -203,7 +207,7 @@ public:
     {
         if(y < 0)
         {
-            throw std::runtime_error("Monotonic int cannot change by a negative number.");
+            throw std::invalid_argument("Increment must be non-negative.");
         }
 
         capped_assignment(z + y);
@@ -233,4 +237,4 @@ To show that our monotonic property is satisfied, we need to show that $z$ alway
     - `add(int y)` is monotonic since if $y$ is negative then an exception is thrown and $z$ is not updated and retains its original value. Otherwise it is updated by `capped_assignment` and therefore monotonic. 
     - The default assignment operators have been deleted, since they could otherwise violate the monotonicity of $z$ by copying in a lower value. 
 
-Note that in this class we have checked that expressions like `z + 1` and `z + y` are greater than `z`: this is to guard against _integer overflow_, where an `int` becomes to large to represent and wraps around to being a negative number. Issues like this can make writing safe classes trickier than it seems at first glance! Unsigned integers types can also overflow/underflow, and floating point types can lead to `nan` or `inf` values under certain circumstances. 
+Signed integer overflow has undefined behaviour in C++, so we must check whether the addition is safe before performing it. Here, if the result would exceed the largest representable `int`, we store that maximum instead. Unsigned arithmetic wraps modulo its range; this is defined behaviour, but can still violate an intended property. Floating-point calculations similarly require attention to rounding, infinities and NaNs.
