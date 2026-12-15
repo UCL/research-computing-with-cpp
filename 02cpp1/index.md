@@ -1,17 +1,8 @@
 ---
-title: "Week 2: Object Oriented Programming, Standard Library, and Pointers"
+title: "Week 2: Standard Library, Memory Management, and Pointers"
 ---
 
 ## Week 2: Overview 
-
-### The Story So Far
-
-* Intro to C++ 
-* Compiling with g++ and CMake
-* Variables
-* Functions
-* Loops and Conditionals
-* Console Output
 
 ### This Week
 
@@ -29,13 +20,6 @@ This week will cover:
 - Differences between passing arguments to functions by value and by reference
 - Exracting values from functions by return statements or references
 - Usage of the `const` keyword
-
-[Understanding Classes and Objects](./sec03ObjectOrientedProgramming.html)
-
-- Classes as user-defined types
-- Objects as instances of classes
-- Access Specifiers
-- Class Memory Layout
 
 [Common Standard Library Features](./sec04StandardLibrary.html)
 
