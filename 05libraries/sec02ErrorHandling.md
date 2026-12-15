@@ -279,7 +279,7 @@ There are some other ways of handling errors that are worth being aware of outsi
 
 ## Return Codes
 
-Return codes are common in programming languages like C which do not have exceptions, and so will be frequently encountered by C++ programmers when using libraries built in C. (C is a very common languages library because C has become the lingua franca of programming languages, with most popular languages having a way to interface with C code.) 
+Return codes are common in programming languages like C which do not have exceptions, and so will be frequently encountered by C++ programmers when using libraries built in C. (C is a very common language to encounter in libraries because C has become the lingua franca of programming languages, with most popular languages having a way to interface with C code. Even if the library that you want to use is not written in C, you may well find that there is a C interface to make it callable across languages.) 
 
 The return codes approach can also be useful in its own right in C++, when we don't want to interrupt the program flow in the same way, or when errors are common and the exception overhead starts to become high. High frequencies of exceptions can cause particular problems for multi-threaded programming (you can read about [an example here](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2022/p2544r0.html) if you are interested).
 
