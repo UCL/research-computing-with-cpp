@@ -386,10 +386,14 @@ int main()
     return 0;
 }
 ```
+
 The output for this program will be
+
 ```
 5, nothing
 ```
+
+Note that calling `x.value()` when `x` is `nullopt` will cause an exception to be thrown, so you must remember to check whether a value exists before trying to access it. You can use `if(x)` as above, or `if(x.has_value())` to do this.
 
 ## Using types to forbid errors
 
