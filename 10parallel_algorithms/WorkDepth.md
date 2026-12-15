@@ -61,7 +61,7 @@ Constant depth is a feature of so called "embarrassingly parallel" problems, whe
 
 Reduce is used to calculate things like sums or products of lists. It applies an associative binary operation to the first pair of elements, and then takes the result and applies the binary operation to that result and the next element, and so on until the end of the list until we're left with a single value. For a binary operator $\bigoplus$:
 
-$\text{Reduce}\,(\bigoplus, [x_0, x_1, ..., x_n]) = x_0 \bigoplus x_1 \bigoplus x_2 \bigoplus ... \bigoplus x_n$,
+$\text{Reduce}\,(\bigoplus, [x_0, x_1, ..., x_{n-1}]) = x_0 \bigoplus x_1 \bigoplus x_2 \bigoplus ... \bigoplus x_{n-1}$,
 
 or, in terms of a binary function $f$:  
 $\text{Reduce}\,(\bigoplus, [x_0, x_1, ..., x_n]) = f(f(...f(f(x_0, x_1), x_2)...), x_n)$,
