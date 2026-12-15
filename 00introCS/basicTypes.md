@@ -25,7 +25,7 @@ There are many other types that C++ offers, although not all of them are standar
 
 ## Strings and Characters
 
-A single character can be represented using `char`, which takes a single byte. For strings you are advised to use the C++ type `std::string`. In some places you will come across `char*`, an C-style array of `char`, as an alternative to C++ strings. These should only be used where necessary for compatibility. The most common place for this to come up is command line arguments for the `main` function.
+A single character can be represented using `char`, which takes a single byte. For strings you are advised to use the C++ type `std::string`. In some places you will come across `char*`, which is how C-style code will refer to an array of characters. These should only be used where necessary for compatibility, as `std::string` is much safer and easier to work with. The most common place to see this kind of `char` array in C++ nowadays is in line arguments for the `main` function, where the list of command line arguments is given the type `char**` (an array of array of characters, i.e. a list of strings).
 
 ## Floating Point Representation of Real Numbers
 
