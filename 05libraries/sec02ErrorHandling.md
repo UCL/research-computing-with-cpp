@@ -395,27 +395,42 @@ The output for this program will be
 
 It is sometimes possible to exclude the possibility of certain kinds of errors by making use of the type system. 
 
-Take for example the factorial function, which is only defined for $n >= 0$. One approach is to accept general integers and check for errors:
-```cpp
-int factorial(int n)
-{
-    if(n < 0)
-    {
-        throw std::logic_error("Factorial is undefined for n < 0"); 
-    }
-    ...
-}
-```
-but we can eliminate this possibility entirely by using an unsigned integer type such as `unsigned int` which is always greater than 0:
-```cpp
-unsigned int factorial(unsigned int n)
-{
-    ...
-}
-```
-Sometimes it is necessary (or, at least, more convenient) for us to have a function like `factorial` which takes an `int` rather than `unsigned int` and checks for errors. We may need to pass in a variable that we can't guarantee is non-negative or the variable needs to hold different values at different times including negative values. However, where possible and reasonable, it's a good idea to use restrictive types to enforce properties that you want.
+Consider for example the dot product of a vector (in the mathematical sense). The following implementation can cause bugs:
 
-- `unsigned int` and `size_t` are unsigned types that can't be less than 0, so can be useful for mathematical functions which take non-negative integers. 
+```cpp
+double dotProd(vector<double> v1, vector<double> v2)
+{
+    double prod = 0;
+    for(size_t i = 0; i < v1.size(); i++)
+    {
+        prod += v1[i] * v2[i];
+    }
+    return prod;
+}
+```
+
+This implementation is buggy because the size of `v1` and `v2` can be different. This can cause memory access errors in the code if the size of `v2` is smaller than `v1`, which is extremely dangerous; on a more conceptual level this function is a poor representation of the concept of a dot product because it should only be defined for vectors of the same size. 
+
+It is possible to address this problem using exception handling, but for a routine that may be called frequently the error checking and handling overheads could be large, and it is better to have a guarantee from the compiler that the problem can never arise in the first place. We can do this if we change our representation to `std::array`.
+
+```cpp
+template<size_t N>
+double dotProd(array<double, N> v1, array<double, N> v2)
+{
+    double prod = 0;
+    for(size_t i = 0; i < N; i++)
+    {
+        prod += v1[i] * v2[i];
+    }
+    return prod;
+}
+```
+
+Using this representation we guarantee that `v1` and `v2` are the same size, there are no invalid memory accesses, and the implementation is coherent with our understanding of a dot product. Having this funciton be templated means that this can be enforced for vectors of arbitrary size, which keeps our code flexible. 
+
+Sometimes it may be necessary (or, at least, more convenient) for us to have a function like `dotProd` which does take a less safe type, like `vector` or C-style arrays, rather than `array` and checks for errors. We may need to pass in variables that we can't guarantee at compile time are compatible, or vectors that change their length over the course of the program but which we expect to match in length at the time of this function call. However, where possible and reasonable, it's a good idea to use restrictive types to enforce properties that you want.
+
+- `unsigned int` and `size_t` are unsigned types that can't be less than 0, so can be useful for mathematical functions which take non-negative integers. Beware of implicit conversions between signed and unsigned types though, which can radically alter values. Be sure to turn on warnings (and preferably have the compiler treat them as errors) if you want to take this strategy. 
 - `std::array` variables have their size determined at compile time, so there is no need to check their length as you do with `std::vector`. 
 
 Defining our own classes can also help us to avoid errors. If you write your class' internal logic so that certain properties are always true, then you don't have to check for them in the functions that you pass those objects to. Remember to test those classes thoroughly though! 
