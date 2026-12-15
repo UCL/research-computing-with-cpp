@@ -54,6 +54,7 @@ Inheritance is sometimes misused by C++ programmers to share functionality betwe
 When faced with writing code that one knows needs to be efficient, it is common to try to optimise every piece of code written as one goes along. This can lead to a very slow development process, as well as difficult to understand software! There are some key points to bear in mind when you are developing efficient code:
 
 - Optimisation often takes significant work: it is much slower to write a highly optimised implementation than a straight-forward one.
+- Consider the expected problem size, suitable algorithms and memory requirements from the outset. However, avoid spending time tuning individual operations until measurements show that they matter. A clear implementation provides a useful starting point for checking correctness and measuring improvements.
 - Optimised code can become unintuitive and therefore harder to understand for other developers. This also makes maintenance harder, especially if it is not obvious what can and can't be changed without breaking the optimisation benefits! 
 - Highly optimised code may not be portable, as code may be optimised for specific platforms, architectures, or even individual machines.
 - KISS (Keep It Simple, Stupid) is a good principle for first drafts: focus on writing _correct_, understandable code first. 
