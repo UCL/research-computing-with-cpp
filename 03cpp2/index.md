@@ -1,5 +1,5 @@
 ---
-title: "Week 3: Error Handling and C++ Projects"
+title: "Week 3: Error Handling, Optimisation, and C++ Projects"
 ---
 
 ## Week 3: Overview 

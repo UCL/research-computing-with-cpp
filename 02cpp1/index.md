@@ -1,5 +1,5 @@
 ---
-title: "Week 2: Custom Data Types and (a glimpse of) the Standard Library"
+title: "Week 2: Object Oriented Programming, Standard Library, and Pointers"
 ---
 
 ## Week 2: Overview 
