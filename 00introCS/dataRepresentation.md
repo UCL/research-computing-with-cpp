@@ -97,3 +97,9 @@ class Circle:
     radius: float
     colour: Colour
 ```
+
+## Taking Design Further
+
+A useful data representation stores the information needed for the task. A centre and radius are enough to describe the geometry of a circle, but a drawing program may also need its colour, and a simulation of a moving circular object may need its velocity and mass. We therefore choose a representation by considering both the object and what our program needs to do with it.
+
+Choosing fields and types is only part of defining a representation. We also need to specify what the values mean: for example, the coordinate system and units used for the centre and radius. We should state which values are valid, such as requiring a non-negative radius. These rules need to be documented and, where appropriate, checked and enforced by the program. We will look at how to write types that have useful behaviours when we look at object oriented programming: since classes can have their own functionality as well as data an appropriately written class can do things like enforce that a radius is non-negative or handle unit and coordinate transforms automatically. 
