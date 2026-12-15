@@ -6,6 +6,8 @@ title: Basic Types
 
 In order to effectively work in any programming language, we need a basic understanding of a number of fundamental types. We will give these types by the names in C++, although there are generally analogues in other languages. 
 
+The size and range of some C++ types depend on the implementation. We describe typical values on common modern desktop and server systems below for guidance. You can use `sizeof(T)` in a C++ program to inspect a type's storage size in bytes and std::numeric_limits<T> from <limits> to inspect its numeric limits (such as maximum and minimum values). If your program relies on the size of a type (for example, for transferring data via messaging) then it is always safest, more portable, and more future-proof to use `sizeof` rather than relying on assumptions about the size.
+
 ## Boolean Types
 
 Boolean types represent true/false values. In C++ the type is called `bool` and it takes 1 byte of memory.
@@ -17,6 +19,7 @@ All programming languages will have some types to describe integer values. We us
 - `int`: integers that can be positive or negative, and take 4 bytes of memory.
 - `unsigned int`: integers that can only be positive, and take 4 bytes of memory. Because they don't have to represent negative numbers as well, `unsigned int` can represent larger values than `int`. 
 - `std::size_t`: unsigned integers that can represent that size of the largest possible object; this is usually determined by the addressing on an architecture. For example, on a 64-bit system `size_t` will typically be 8 bytes. This is the standard type to use for things like indexing arrays/vectors since it can't be negative and is guaranteed to be able to represent the largest index of an element of an array. 
+- `long` and `unsigned long`: these are similar to integers but use more memory to allow for a wider range of values; they are typically 8 bytes. C++ also allows `long long`, but on many systems this will end up being the same as `long`, so you will want to check your architecture first if you need something bigger than 8 bytes.
 
 There are many other types that C++ offers, although not all of them are standard. You should use the C++ documentation to check whether a type that you want to use is standardised and portable across different architectures. (As an example, I used to use `uint` for unsigned integers until some Mac users informed me that it doesn't compile with the `clang` compiler!)
 
