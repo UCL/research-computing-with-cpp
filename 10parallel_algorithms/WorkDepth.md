@@ -64,7 +64,7 @@ Reduce is used to calculate things like sums or products of lists. It applies an
 $\text{Reduce}\,(\bigoplus, [x_0, x_1, ..., x_{n-1}]) = x_0 \bigoplus x_1 \bigoplus x_2 \bigoplus ... \bigoplus x_{n-1}$,
 
 or, in terms of a binary function $f$:  
-$\text{Reduce}\,(\bigoplus, [x_0, x_1, ..., x_n]) = f(f(...f(f(x_0, x_1), x_2)...), x_n)$,
+$\text{Reduce}\,(\bigoplus, [x_0, x_1, ..., x_{n-1}]) = f(f(...f(f(x_0, x_1), x_2)...), x_{n-1})$,
 
 - Calculating a reduction with $+$ gives the sum of a list, and with $\times$ gives the product of a list. 
 
