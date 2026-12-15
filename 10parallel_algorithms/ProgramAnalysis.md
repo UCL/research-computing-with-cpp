@@ -35,9 +35,10 @@ When a command in a programming language is executed the state can change. This 
 When dealing with an individual object the set of possible commands that can induce changes to the state is highly restricted. 
 
 - Public variables can be directly manipulated. A variable should therefore only be public if our invariant does not depend on it.
-- - Private variables that have been returned by pointer or reference without `const` protections can be modified. As with public variables this should only ever be the case if we have no invariants that depend on these members. 
-- Member functions can modify private variables. Only _public_ member functions can be called from outside the class. Any private member function can only be executed as the result of a public member calling it. 
+- Private variables that have been returned by pointer or reference without `const` protections can be modified. As with public variables this should only ever be the case if we have no invariants that depend on these members. 
+- Member functions can modify private variables. Only _public_ member functions can be called from outside the class. Any private member function can only be executed as the result of a public member calling it, but its effect on the state must be taken into account when analysing the public member that called it. 
 - The assignment operator can overwrite private variables. This is also a member function, but it is easy to overlook because its implementation is usually defined by default.
+- A `const` member function is not allowed to modify the state, and so necessarily does not violate the invariant when it is called. You still need to pay attention to whether the return type opens up any vulnerabilities though, even if the function is const. (For example, the access operator `operator[]` may be `const` because accessing data does not change the state, but since it returns a reference the data being accessed could be changed by a subsequent action.)
 
 Provided that your relevant data is well protected we therefore **only have to concern ourselves with the action of member functions** to show that a class maintains an invariant when state transitions are applied. 
 
@@ -60,6 +61,7 @@ To make a complete argument for invariance therefore, we must follow these steps
 - Show that $P(\sigma)$ is true for all initial states by analysing the constructor.
 - Show for each public member that if $P$ is satisfied before calling the public member, then $P$ is still satisfied after calling the public member. 
 - Show that any variables that are public / returned by non-const pointer or reference do not contribute to the invariant $P$. 
+- Show that $P$ is maintained if an operation throws (if throwing an exception is a possibility).
 
 To clarify this process, let's return to the examples from week 2. 
 
