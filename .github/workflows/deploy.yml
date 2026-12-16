@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - mm/fix_the_ci
   pull_request:
     branches:
       - main
