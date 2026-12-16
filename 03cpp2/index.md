@@ -8,23 +8,12 @@ title: "Week 3: Error Handling, Optimisation, and C++ Projects"
 
 This week we'll be looking at how to work with larger and more complex C++ projects. We'll cover approaches to error handling in C++, including _exceptions_, how to manage building significant projects using C++ and work with an external library, and how to test our code rigorously. 
 
-_* [Exceptions](./sec01Exceptions.html)
-    - Error handling basics
-    - Exception types
-    - Try and Catch statements
-    - Defining our own Exception types_
-
-
-_* [Other Error Handling Mechanisms](./sec02ErrorHandling.html)
-    - Error return codes
-    - Optional types_
-
-
 * [CMake Basics](./sec03CMakeBasics.html)
     - Basics of CMake files
     - Project directory structure
     - Setting C++ standards
-* [Code Optimisation](./sec03Optimisation.md)
+* [Timing](./sec00TimingAndTooling.html)
+* [Code Optimisation](./sec03Optimisation.html)
     - Automated optimisation and compiler flags
     - SIMD vectorisation
     - Constant expressions and compile time evaluation
