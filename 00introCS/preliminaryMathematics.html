@@ -1,0 +1,444 @@
+
+
+
+
+
+<!DOCTYPE html>
+<!--[if IE 7]> <html lang="en" class="lt-ie9 lt-ie8 no-js"> <![endif]-->
+<!--[if IE 8]> <html lang="en" class="lt-ie9 no-js"> <![endif]-->
+<!--[if gt IE 8]><!--> <html lang="en" class="no-js"> <!--<![endif]-->
+<head>
+    <meta charset=utf-8 />
+    <meta name="author" content="UCL" />
+    <meta name="description" content="UCL Homepage" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- social meta -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@uclnews">
+    <meta name="twitter:title" content="UCL - London's Global University">
+    <meta name="twitter:description" content="UCL (University College London) is London's leading multidisciplinary university, with 8,000 staff and 25,000 students.">
+    <meta name="twitter:creator" content="@UCLWAMS">
+    <meta name="twitter:image:src" content="https://www.ucl.ac.uk/visual-identity/logos/standalone.png">
+    <meta property="og:image" content="https://www.ucl.ac.uk/visual-identity/logos/standalone.png" />
+    <meta property="og:title" content="UCL - London's Global University" />
+    <meta property="og:url" content="https://www.ucl.ac.uk" />
+    <meta property="og:site_name" content="UCL" />
+    <meta property="og:description" content="UCL (University College London) is London's leading multidisciplinary university, with 8,000 staff and 25,000 students." />
+    <meta property="og:type" content="website" />
+    <meta property="og:profile_id" content="uclofficial" />
+    <!-- end social meta -->
+
+  <title>Preliminary Mathematics</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <!--link href="//cdn.ucl.ac.uk/skins/font-awesome/css/font-awesome.min.css" rel="stylesheet"-->
+  <link href="/research-computing-with-cpp/assets/css/screen.min.css" media="screen, projection" rel="stylesheet" type="text/css" />
+  <link href="/research-computing-with-cpp/assets/css/jekyll-styles.css" rel="stylesheet" type="text/css">
+  
+  
+  
+  <link href="/research-computing-with-cpp/site-styles/local_styles.css" rel="stylesheet" type="text/css">
+  <link rel="stylesheet" media="screen, projection" href="//cdn.ucl.ac.uk/skins/UCLDrupalIndigoSkin/default-theme/css/brightblue.min.css?sspcng">
+
+  <link rel="shortcut icon" href="/research-computing-with-cpp/assets/images/favicon.ico" />
+    <link rel="apple-touch-icon-precomposed" href="/research-computing-with-cpp/favicon-152.png">
+    <meta name="msapplication-TileColor" content="#000000">
+    <meta name="msapplication-TileImage" content="/research-computing-with-cpp/favicon-144.png">
+
+  <script src="/research-computing-with-cpp/assets/js/lib/modernizr-custom.js"></script>
+  <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+    <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+        tex2jax: {
+            inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+            displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
+            processEscapes: true,
+            processEnvironments: true
+        },
+        // Center justify equations in code and markdown cells. Elsewhere
+        // we use CSS to left justify single line equations in code cells.
+        displayAlign: 'center',
+        "HTML-CSS": {
+            styles: {'.MathJax_Display': {"margin": 0}},
+            linebreaks: { automatic: true }
+        }
+    });
+    </script>
+
+    <script>
+      var cuttingTheMustard = document.querySelector && window.localStorage && window.addEventListener;
+
+      Modernizr.load({
+        //cutting the mustard as used by the BBC
+        test: cuttingTheMustard
+        //if old browser load the shiv
+        ,
+        nope: [
+          '/research-computing-with-cpp/assets/js/lib/html5shiv-printshiv.min.js', '/research-computing-with-cpp/assets/js/lib/respond.min.js'
+        ]
+      });
+      //set conditional assets for main.js
+      var globalSiteSpecificVars = {
+        pathToJquery: "/research-computing-with-cpp/assets/js/lib/jquery-1.9.1.min"
+      }
+      if (cuttingTheMustard) {
+        globalSiteSpecificVars.pathToJquery = '/research-computing-with-cpp/assets/js/lib/jquery-2.1.1.min';
+      }
+    </script>
+    <script src="/research-computing-with-cpp/assets/js/lib/require.min.js"></script>
+    <script src="/research-computing-with-cpp/assets/js/main.js"></script>
+    <script>
+      require.config({
+        baseUrl: '/research-computing-with-cpp/assets/js/lib'
+      });
+        require(["app/general", "app/searchWithAutoComplete", "app/tabs"]);//load the default stuff
+    </script>
+</head>
+
+<body id="index" class="layout-vertical layout-vertical--nav-1col">
+
+  <header class="header header--desktop">
+
+  <a class="header__close" href="#">
+    <img src="/research-computing-with-cpp/assets/images/close.png" class="lazy" data-src="//static.ucl.ac.uk/indigo/images/close.png" alt="X" />Close</a>
+
+  <div class="masthead">
+
+  <div class="wrapper clearfix">
+
+      <div class="masthead__search">
+					<form action="#" method="get">
+						<div class="search-form">
+							<input type="search" placeholder="Search UCL websites, degrees, short courses, people and more" aria-label="Search UCL websites, degrees, short courses" class="search-form__input search-form__input--search tt-input" name="query" value="" autocomplete="off" spellcheck="false" dir="auto" style="position: relative; vertical-align: top;">
+						</div>
+						<input type="submit" name="submit" value="Go" class="btn btn--primary search-form__input search-form__input--submit">
+
+					</form>
+				</div>
+
+
+				<nav class="masthead__nav m-clear">
+					<ul class="masthead__list">
+						<li class="masthead__item"><a href="//www.ucl.ac.uk/prospective-students" title="" class="masthead__link">Study</a>
+						</li>
+						<li class="masthead__item"><a href="//www.ucl.ac.uk/research" title="" class="masthead__link">Research</a>
+						</li>
+						<li class="masthead__item"><a href="//www.ucl.ac.uk/engage" title="" class="masthead__link">Engage</a>
+						</li>
+
+						<li class="masthead__item"><a href="//www.ucl.ac.uk/about" title="" class="masthead__link">About</a>
+						</li>
+
+						<li class="masthead__item"><a href="//www.ucl.ac.uk/giving" title="" class="masthead__link give-link">Give</a>
+						</li>
+					</ul>
+				</nav>
+			</div>
+
+</div><!-- end .masthead -->
+
+
+  <div class="wrapper">
+
+    <div class="photograph">
+  <div class="brand">
+    <p class="brand__heading">COMP0210: Research Computing with C++</p>
+    <a href="/" class="brand__link"><span class="visually-hidden">Home</span></a>
+    <img src="//cdn.ucl.ac.uk/img/blank.gif" data-src="//static.ucl.ac.uk/indigo/images/ucl-logo.svg" alt="UCL logo" id="logo" class="brand__logo lazy">  
+  </div>
+</div>
+
+
+    <div class="sidebar">
+
+      <nav class="nav nav--mobile">
+        <ul>
+          
+
+ <li class="active"> <a href="/research-computing-with-cpp/00introCS/">Preliminaries: Foundational Mathematics and Computer Science</a><ul> <li class="active"> <a href="/research-computing-with-cpp/00introCS/basicTypes.html">Basic Types</a> </li> <li class="active"> <a href="/research-computing-with-cpp/00introCS/dataRepresentation.html">Data Representation</a> </li> <li class="active"> <a href="/research-computing-with-cpp/00introCS/functionRepresentation.html">Function Representations</a> </li> <li class="active"> <a href="/research-computing-with-cpp/00introCS/preliminaryMathematics.html">Preliminary Mathematics</a> </li> </ul> </li><li class="active"> <a href="/research-computing-with-cpp/01/">Introduction to C++</a><ul> <li class="inactive"> <a href="/research-computing-with-cpp/01/UsingTheTerminal.html">Terminal Commands Cheat Sheet</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/01/sec01IntroToCpp.html">Introduction to C++</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/01/sec02CppSyntax.html">C++ Syntax</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/01/sec03MultipleFiles.html">C++ Programs with Multiple Files</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/01/sec03ObjectOrientedProgramming.html">Object Oriented Programming</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/01/sec05Git.html">Version control with Git</a> </li></ul> </li><li class="active"> <a href="/research-computing-with-cpp/02cpp1/">Week 2: Standard Library, Memory Management, and Pointers</a><ul><li class="inactive"> <a href="/research-computing-with-cpp/02cpp1/sec01Types.html">Types</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/02cpp1/sec02PassByValueOrReference.html">Pass by Value and Pass by Reference</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/02cpp1/sec04StandardLibrary.html">C++ Standard Library</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/02cpp1/sec05Pointers.html">Pointers in C++</a> </li> </ul> </li> <li class="active"> <a href="/research-computing-with-cpp/03cpp2/">Week 3: Error Handling, Optimisation, and C++ Projects</a><ul> <li class="inactive"> <a href="/research-computing-with-cpp/03cpp2/sec00TimingAndTooling.html">Timing</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/03cpp2/sec03CMakeBasics.html">CMake Basics</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/03cpp2/sec03Optimisation.html">Compiler Optimisation</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/03cpp2/sec04UnitTesting.html">Testing Software</a> </li> </ul> </li> <li class="active"> <a href="/research-computing-with-cpp/04cpp3/">Week 4: Polymorphism</a><ul> <li class="inactive"> <a href="/research-computing-with-cpp/04cpp3/sec01Inheritance.html">Inheritance</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/04cpp3/sec03Templates.html">Templates</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/04cpp3/sec04VariadicTemplates.html">Variadic Templates</a> </li> </ul> </li> <li class="active"> <a href="/research-computing-with-cpp/05libraries/">Week 5: Code Design and Programming Paradigms</a><ul> <li class="inactive"> <a href="/research-computing-with-cpp/05libraries/ProgrammingParadigms.html">Programming Paradigms</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/05libraries/sec01DesigningClasses.html">Designing Classes and Code</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/05libraries/sec02ErrorHandling.html">Error Handling</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/05libraries/sec03CppCodeDesign.html">C++ Code Design Summary</a> </li> </ul> </li> <li class="active"> <a href="/research-computing-with-cpp/06tooling/">Week 6: Libraries and Tooling</a><ul><li class="inactive"> <a href="/research-computing-with-cpp/06tooling/StyleSafetyTooling.html">Tooling</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/06tooling/sec01ChoosingLibraries.html">Choosing Libraries</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/06tooling/sec02LibraryBasics.html">Library Basics</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/06tooling/sec03LinkingLibraries.html">Linking Libraries</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/06tooling/sec04InstallingLibraries.html">Installing Libraries</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/06tooling/sec05Summary.html">Summary</a> </li> </ul> </li><li class="active"> <a href="/research-computing-with-cpp/07performance/">Week 7: Performance Programming</a><ul> <li class="inactive"> <a href="/research-computing-with-cpp/07performance/sec02Memory.html">Memory</a> </li> </ul> </li> <li class="active"> <a href="/research-computing-with-cpp/08openmp/">Week 8: Introduction to Parallel Programming Models</a><ul><li class="inactive"> <a href="/research-computing-with-cpp/08openmp/01_parallel_programming.html">Parallel Computing Paradigms</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/08openmp/02_intro_openmp.html">An introduction to OpenMP</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/08openmp/ProgrammingWithMPI.html">MPI Programming</a> </li> </ul> </li><li class="active"> <a href="/research-computing-with-cpp/09distributed_computing/">Week 9: Distributed Memory Parallelism</a><ul> <li class="inactive"> <a href="/research-computing-with-cpp/09distributed_computing/AsynchronousMPI.html">Asynchronous MPI Programs</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/09distributed_computing/DomainDecomposition.html">Domain Decomposition</a> </li> </ul> </li> <li class="active"> <a href="/research-computing-with-cpp/10parallel_algorithms/">Week 10: Algorithmic Analysis</a><ul> <li class="inactive"> <a href="/research-computing-with-cpp/10parallel_algorithms/DataStructures.html">Data Structures</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/10parallel_algorithms/ProgramAnalysis.html">Program Analysis</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/10parallel_algorithms/WorkDepth.html">Work Depth Models and Parallel Strategy</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/10parallel_algorithms/sec01Complexity.html">Computational Complexity</a> </li> </ul> </li> 
+
+        </ul>
+      </nav>
+
+      <nav class="nav nav--left">
+        <ul>
+          
+
+ <li class="active"> <a href="/research-computing-with-cpp/00introCS/">Preliminaries: Foundational Mathematics and Computer Science</a><ul> <li class="active"> <a href="/research-computing-with-cpp/00introCS/basicTypes.html">Basic Types</a> </li> <li class="active"> <a href="/research-computing-with-cpp/00introCS/dataRepresentation.html">Data Representation</a> </li> <li class="active"> <a href="/research-computing-with-cpp/00introCS/functionRepresentation.html">Function Representations</a> </li> <li class="active"> <a href="/research-computing-with-cpp/00introCS/preliminaryMathematics.html">Preliminary Mathematics</a> </li> </ul> </li><li class="active"> <a href="/research-computing-with-cpp/01/">Introduction to C++</a><ul> <li class="inactive"> <a href="/research-computing-with-cpp/01/UsingTheTerminal.html">Terminal Commands Cheat Sheet</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/01/sec01IntroToCpp.html">Introduction to C++</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/01/sec02CppSyntax.html">C++ Syntax</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/01/sec03MultipleFiles.html">C++ Programs with Multiple Files</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/01/sec03ObjectOrientedProgramming.html">Object Oriented Programming</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/01/sec05Git.html">Version control with Git</a> </li></ul> </li><li class="active"> <a href="/research-computing-with-cpp/02cpp1/">Week 2: Standard Library, Memory Management, and Pointers</a><ul><li class="inactive"> <a href="/research-computing-with-cpp/02cpp1/sec01Types.html">Types</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/02cpp1/sec02PassByValueOrReference.html">Pass by Value and Pass by Reference</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/02cpp1/sec04StandardLibrary.html">C++ Standard Library</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/02cpp1/sec05Pointers.html">Pointers in C++</a> </li> </ul> </li> <li class="active"> <a href="/research-computing-with-cpp/03cpp2/">Week 3: Error Handling, Optimisation, and C++ Projects</a><ul> <li class="inactive"> <a href="/research-computing-with-cpp/03cpp2/sec00TimingAndTooling.html">Timing</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/03cpp2/sec03CMakeBasics.html">CMake Basics</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/03cpp2/sec03Optimisation.html">Compiler Optimisation</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/03cpp2/sec04UnitTesting.html">Testing Software</a> </li> </ul> </li> <li class="active"> <a href="/research-computing-with-cpp/04cpp3/">Week 4: Polymorphism</a><ul> <li class="inactive"> <a href="/research-computing-with-cpp/04cpp3/sec01Inheritance.html">Inheritance</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/04cpp3/sec03Templates.html">Templates</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/04cpp3/sec04VariadicTemplates.html">Variadic Templates</a> </li> </ul> </li> <li class="active"> <a href="/research-computing-with-cpp/05libraries/">Week 5: Code Design and Programming Paradigms</a><ul> <li class="inactive"> <a href="/research-computing-with-cpp/05libraries/ProgrammingParadigms.html">Programming Paradigms</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/05libraries/sec01DesigningClasses.html">Designing Classes and Code</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/05libraries/sec02ErrorHandling.html">Error Handling</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/05libraries/sec03CppCodeDesign.html">C++ Code Design Summary</a> </li> </ul> </li> <li class="active"> <a href="/research-computing-with-cpp/06tooling/">Week 6: Libraries and Tooling</a><ul><li class="inactive"> <a href="/research-computing-with-cpp/06tooling/StyleSafetyTooling.html">Tooling</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/06tooling/sec01ChoosingLibraries.html">Choosing Libraries</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/06tooling/sec02LibraryBasics.html">Library Basics</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/06tooling/sec03LinkingLibraries.html">Linking Libraries</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/06tooling/sec04InstallingLibraries.html">Installing Libraries</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/06tooling/sec05Summary.html">Summary</a> </li> </ul> </li><li class="active"> <a href="/research-computing-with-cpp/07performance/">Week 7: Performance Programming</a><ul> <li class="inactive"> <a href="/research-computing-with-cpp/07performance/sec02Memory.html">Memory</a> </li> </ul> </li> <li class="active"> <a href="/research-computing-with-cpp/08openmp/">Week 8: Introduction to Parallel Programming Models</a><ul><li class="inactive"> <a href="/research-computing-with-cpp/08openmp/01_parallel_programming.html">Parallel Computing Paradigms</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/08openmp/02_intro_openmp.html">An introduction to OpenMP</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/08openmp/ProgrammingWithMPI.html">MPI Programming</a> </li> </ul> </li><li class="active"> <a href="/research-computing-with-cpp/09distributed_computing/">Week 9: Distributed Memory Parallelism</a><ul> <li class="inactive"> <a href="/research-computing-with-cpp/09distributed_computing/AsynchronousMPI.html">Asynchronous MPI Programs</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/09distributed_computing/DomainDecomposition.html">Domain Decomposition</a> </li> </ul> </li> <li class="active"> <a href="/research-computing-with-cpp/10parallel_algorithms/">Week 10: Algorithmic Analysis</a><ul> <li class="inactive"> <a href="/research-computing-with-cpp/10parallel_algorithms/DataStructures.html">Data Structures</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/10parallel_algorithms/ProgramAnalysis.html">Program Analysis</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/10parallel_algorithms/WorkDepth.html">Work Depth Models and Parallel Strategy</a> </li> <li class="inactive"> <a href="/research-computing-with-cpp/10parallel_algorithms/sec01Complexity.html">Computational Complexity</a> </li> </ul> </li> 
+
+        </ul>
+      </nav>
+
+    </div>
+    <!-- end .sidebar -->
+
+    <nav class="nav nav--top">
+      <ul>
+        
+      </ul>
+    </nav>
+
+  </div>
+  <!-- end .wrapper -->
+
+  </header>
+  <!-- end .header -->
+
+  <div class="site-content wrapper">
+
+    <header class="header header--mobile default-header">
+      <a class="header__open" href="#">
+        <img src="/research-computing-with-cpp/assets/images/ucl-menu.svg" alt="Menu" />
+      </a>
+    </header>
+
+    <div class="site-content__inner clearfix">
+      <div class="site-content__body">
+
+          
+            <nav class="breadcrumb clearfix">
+              <ul class="breadcrumb__list">
+                <li class="breadcrumb__item"><a href="https://www.ucl.ac.uk/">UCL Home</a></li>
+
+  
+    <li class="breadcrumb__item"><a href="https://www.ucl.ac.uk/arc">Advanced Research Computing</a></li>
+  
+    <li class="breadcrumb__item"><a href="https://www.ucl.ac.uk/advanced-research-computing/about-our-training">Training</a></li>
+  
+
+<li class="breadcrumb__item"><a href="/research-computing-with-cpp/">COMP0210</a></li>
+
+
+
+              </ul>
+            </nav>
+           <div class="site-content__main">
+            
+            
+          
+          
+
+    <h1 id="background-preliminary-mathematics">Background: Preliminary Mathematics</h1>
+
+<p>A certain amount of mathematics is necessary to be able to write and reason about programs, or to describe computational problems precisely. As a scientific computing course, we will be looking at examples from a range of scientific disciplines which will use some amount of mathematics as a common language. So, while this course is intended for a wide audience and no problem will require specific domain knowledge from a particular science, we do require that you understand the meaning of some common mathematical notations and the basics of what they are describing. <strong>This is especially important for the assessments as we will draw upon this language and notation when describing problems.</strong></p>
+
+<h2 id="algebra-and-arithmetic">Algebra and arithmetic</h2>
+
+<p>We expect you to be able to understand equations in elementary algebra including polynomials, exponentials, and logarithms, and to solve straight-forward equations involving these terms. See e.g. the notes on complexity in week 7 for an idea of the kind of use of elementary algebra in the course.</p>
+
+<p>You should understand:</p>
+
+<ul>
+  <li>The meaning of <em>associative</em> and <em>commutative</em> operations.</li>
+  <li>Sum notation $\sum_{i = 0}^{N} x_i = x_0 + x_1 + … + x_N$.</li>
+  <li>Product notation $\prod_{i=0}^{N} x_i = x_0 \times x_1 \times … \times x_N$.</li>
+  <li>Modular arithmetic, and the notation $n (\text{mod}\,m)$ for $n$ modulo $m$.</li>
+</ul>
+
+<h2 id="sets-and-functions">Sets and Functions</h2>
+
+<p>You should understand:</p>
+
+<ul>
+  <li>What a set is, and notation for defining sets and set membership (e.g. $x \in A$).</li>
+  <li>What a function is, and the function notation $f: A \rightarrow B$ (a function called $f$ that maps elements of set $A$ to elements of set $B$).</li>
+  <li>What function composition is, and the following notation that if $f: A \rightarrow B$ and $g: B \rightarrow C$, then $g \circ f: A \rightarrow C$ is a function where $(g \circ f)(x) = g(f(x))$.</li>
+  <li>What a one-to-one function (a.k.a a bijection) is, and the notation $f^{-1}$ for the inverse.</li>
+  <li>Notation for numerical intervals:
+    <ul>
+      <li>$[a, b]$ denotes the “closed interval”, the range $a \le x \le b$ (includes the end points);</li>
+      <li>$(a, b)$ denotes the “open interval”, the range $a \lt x \lt b$ (excludes end points);</li>
+      <li>$[a, b)$ denotes the “half-open interval”, the range $a \le x \lt b$ (excludes one end point).</li>
+    </ul>
+  </li>
+  <li>Notation for, and meaning of, the following common sets:
+    <ul>
+      <li>$\mathbb{N}$, the natural numbers;</li>
+      <li>$\mathbb{Z}$, the integers;</li>
+      <li>$\mathbb{R}$, the real numbers;</li>
+      <li>$\mathbb{B}$, the booleans $\mathbb{B} = {\text{True}, \text{False}}$.</li>
+    </ul>
+  </li>
+  <li>Notation for the powerset of a set, $\mathcal{P}(A)$, the set of all subsets of the set $A$. This is useful for understanding functions that return collections of objects. For example, a function that takes an integer $n$ and returns all the elements of $A$ that are divisible by $n$ would be a function $f: \mathbb{N} \rightarrow \mathcal{P}(A)$ from the natural numbers to the powerset of $A$.</li>
+</ul>
+
+<p>You are not expected to have any further background in set theory or be able to write set theoretic proofs.</p>
+
+<h2 id="logic">Logic</h2>
+
+<p>You should understand:</p>
+
+<ul>
+  <li>Boolean (true/false) values and variables.</li>
+  <li>Notation for propositional logic/boolean formulae ($A \land B$, $A \lor B$, $A \implies B$, $A \iff B$,  $\lnot A$).</li>
+  <li>Quantifiers ($\exists$ meaning “there exists”, $\forall$ meaning “for all”).</li>
+  <li>Notations for predicates $P(x)$.</li>
+</ul>
+
+<p>For example you should be able to understand $\forall x \in A . P(x) \implies Q(x)$ to mean “for any element $x$ in the set $A$, if $P(x)$ is true then $Q(x)$ is true”, and $\exists y \in B . R(y)$ to mean “there exists an element $y$ in the set $B$ such that the formula $R(y)$ is true”.</p>
+
+<h2 id="calculus">Calculus</h2>
+
+<p>You should understand:</p>
+
+<ul>
+  <li>The basic idea of integration and its notation $\int_a^b f(x) dx$.
+    <ul>
+      <li>You do not need to be able to <em>do</em> integration yourself, but you should be familiar with what it means and be able to understand a simple numerical integration method like the <a href="https://en.wikipedia.org/wiki/Trapezoidal_rule">trapezium rule</a>.</li>
+    </ul>
+  </li>
+  <li>The basic idea of differentiation and its notation $\frac{df}{dx}$.
+    <ul>
+      <li>You do not need to be able to do the differentiation itself but you should understand its meaning well enough to understand the basic numerical approximation $\frac{df}{dx} \approx \frac{f(x + \Delta x) - f(x - \Delta x)}{2 \Delta x}$.</li>
+    </ul>
+  </li>
+</ul>
+
+<h2 id="probability-and-statistics">Probability and Statistics</h2>
+
+<p>You should understand:</p>
+
+<ul>
+  <li>The idea of a probability value, and that probability lies between $0$ and $1$ inclusive.</li>
+  <li>The meaning of, and how to calculate, the following:
+    <ul>
+      <li>mean,</li>
+      <li>median,</li>
+      <li>mode,</li>
+      <li>variance,</li>
+      <li>standard deviation.</li>
+    </ul>
+  </li>
+</ul>
+
+<h2 id="geometry-vectors-and-matrices">Geometry, Vectors, and Matrices</h2>
+
+<p>You should understand:</p>
+
+<ul>
+  <li>The concepts of a vector, a matrix, a vector space, and their dimensions.</li>
+  <li>How to calculate the magnitude of a vector.</li>
+  <li>The concept of a unit vector $\hat v$ and how to calculate it.</li>
+  <li>Vector addition / subtraction.</li>
+  <li>Vector dot product $v \cdot w$ and how to calculate it.</li>
+  <li>Matrix addition / subtraction.</li>
+  <li>Matrix-matrix product $M N$ and how to calculate it.</li>
+  <li>Matrix-vector product $M v$ and how to calculate it.</li>
+  <li>Compatibility of matrices/vectors for different operations based on their dimensions (e.g. vector dot product requires both vectors to be the same length).</li>
+  <li>Vector notation $v_i$ or $v[i]$ for an element of a vector.</li>
+  <li>Matrix notation $M_{ij}$ for an element of a matrix.</li>
+</ul>
+
+<h2 id="graphs">Graphs</h2>
+
+<p>Graphs may be unfamiliar to those of you without a significant computing background, so we will give a brief explanation here as they are crucial in many computer science problems.</p>
+
+<p>A graph is a set of vertices (sometimes called nodes), $V$, and a set (or multi-set) of edges, $E$. Each element of $E$ is a pair of vertices $(v_i, v_j)$ denoting that $v_i$ is connected to $v_j$ by an edge. Graphs can be used to represent a very wide range of data where the relationships between objects are important, for example representing railway stations as vertices and the connections between them as edges. Graphs are represented visually by drawing vertices as points or circles and edges as lines connecting them. Edges may be <em>undirected</em>, allowing movement in either direction, or <em>directed</em>, with an arrow indicating the permitted direction. A <em>path</em> follows a (non-empty) sequence of edges from one vertex to another, respecting their directions in a directed graph. A <em>cycle</em> follows edges back to its starting vertex without repeating other vertices.</p>
+
+<p>There are a number of kinds of graphs that are important to know about.</p>
+
+<ul>
+  <li>Simple graphs: these are undirected graphs where there is at most one edge connecting any two vertices, and no edge connects a vertex to itself.</li>
+  <li>Multigraphs: these are graphs where there may be more than one edge connecting a given pair of vertices. We will specify when such we are referring to a multi-graph, but you should be aware that some sources will use the term “graph” to refer to multigraphs, so be sure to pay attention to context.</li>
+  <li>Labeled graphs: these are graphs where vertices, edges, or both, also have a label carrying additional information. Common applications of labels are to categorise vertices/edges by labelling them with properties, or to carry numerical data such as in a <em>flow network</em> where edges are labelled by their capacity.</li>
+  <li>Directed graphs: these are graphs where the edges have a direction and so the ordering of the pair is important. An edge $(v_i, v_j)$ permits movement along a path from $v_i$ to $v_j$ but <em>not</em> in the other direction. A connecting edge in the opposite direction, $(v_j, v_i)$, is considered a separate edge.</li>
+  <li>Directed acyclic graphs: these are directed graphs where there is no path of non-zero length, following the directions of the edges, from a vertex back to itself.</li>
+  <li>Trees: these are (in general) connected, acyclic, undirected graphs. In computer science we will almost exclusively deal with trees with a given <em>root</em>, which imposes a hierarchical relation over the vertices in the graph. Every node has at most one <em>parent</em> (only the root has no parent), but have multiple <em>children</em>. A vertex with no children is called a “leaf”, and a vertex with multiple children is sometimes called a “branch”. Vertices are usually labelled with some kind of data. <strong>These are arguably the most widely used graph structure in computing and are essential for many algorithms and data structures.</strong></li>
+  <li>Binary trees: these are trees where each vertex has at most two children (usually called the left and right child). A common definition is that a vertex either has <em>no</em> children (a leaf) or it has exactly two (a branch). An extremely important special case is the <em>binary search tree</em> (BST), where data is ordered so that for any vertex labelled with data $d$, all the vertices in the left sub-tree have data $d^\prime &lt; d$ and all the vertices in the right sub-tree have data $d^\prime &gt; d$.</li>
+  <li>Linked lists: these are directed graphs where vertices are labelled with data and each vertex has at most one successor (but may have multiple predecessors). These are a common data structure for many algorithms processing lists of data but are less commonly used in languages like C++ due to the performance benefits of random access arrays (see the data structures notes for more information).</li>
+</ul>
+
+<p>You will not need to know any graph algorithms or results of graph theory by heart, but you should understand what a graph is, what vertices and edges are, and what a path from one vertex to another is. You should also be able to recognise the kinds of graphs described above. You can find information about how we represent graphs in the notes on data structures.</p>
+
+
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+  <!-- end .site-content -->
+
+  <footer class="footer wrapper">
+  <div class="footer__inner clearfix">
+             <article class="block block--col-1">
+                <h2 class="as-h5">Information for</h2>
+                <ul class="footer__list list-unstyled">
+					<li class="footer__item"><a href="//www.ucl.ac.uk/students">Current students</a></li>
+					<li class="footer__item"><a href="//www.ucl.ac.uk/staff">Staff</a></li>
+					<li class="footer__item"><a href="//www.ucl.ac.uk/alumni">Alumni</a></li>
+					<li class="footer__item"><a href="//www.ucl.ac.uk/enterprise/businesses">Business</a></li>
+					<li class="footer__item"><a href="//www.ucl.ac.uk/giving">Donors</a></li>
+				</ul>
+            </article>
+            <article class="block block--col-2">
+		<h2 class="as-h5">Visit</h2>
+                <ul class="footer__list list-unstyled">
+					<li class="footer__item"><a href="//www.ucl.ac.uk/maps">Maps</a></li>
+					<li class="footer__item"><a href="//www.ucl.ac.uk/lccos/library-culture-collections-and-open-science-lccos">Library, museums and collections</a></li>
+					<li class="footer__item"><a href="//www.ucl.ac.uk/bloomsbury-theatre">Bloomsbury Theatre</a></li>
+					<li class="footer__item"><a href="//www.ucl.ac.uk/ucl-east">UCL East</a></li>
+					<li class="footer__item"><a href="//www.ucl.ac.uk/maps">Tours and visits</a></li>
+
+				</ul>
+            </article>
+            <article class="block block--col-3">
+		<h2 class="as-h5">Connect with UCL</h2>
+                <ul class="footer__list list-unstyled">
+					<li class="footer__item"><a href="//www.ucl.ac.uk/work-at-ucl/search-ucl-jobs">Jobs</a></li>
+					<li class="footer__item"><a href="//www.ucl.ac.uk/news/services-media">Media Relations</a></li>
+					<li class="footer__item"><a href="//www.ucl.ac.uk/events">Events</a></li>
+					<li class="footer__item"><a href="//www.ucl.ac.uk/london">UCL and London</a></li>
+					<li class="footer__item"><a href="//shop.ucl.ac.uk">UCL Shop</a></li>
+				</ul>
+
+      </article>
+<div class="clear"></div>
+<ul id="social" class="list-inline footer__list list-unstyled zero-bottom">
+  <li><a href="//twitter.com/ucl"><img class="zero-bottom" alt="Twitter" src="//cdn.ucl.ac.uk/img/twitter-x.png" height="35" width="35"></a></li>
+  <li><a href="//www.facebook.com/uclofficial"><img class="zero-bottom" alt="Facebook" src="//cdn.ucl.ac.uk/img/35x35xfacebook.png.pagespeed.ic.-VUStBF1gm.png" height="35" width="35"></a></li>
+  <li><a href="//www.youtube.com/ucltv"><img class="zero-bottom" alt="YouTube" src="//cdn.ucl.ac.uk/img/35x35xyoutube-icon-square.png.pagespeed.ic.GcRcZjQawu.png" height="35" width="35"></a></li>
+  <li><a href="//soundcloud.com/uclsound"><img class="zero-bottom" alt="SoundCloud" src="//cdn.ucl.ac.uk/img/35x35xsoundcloud.png.pagespeed.ic.BdtBaqtDmd.jpg" height="35" width="35"></a></li>
+  <li><a href="//www.flickr.com/photos/uclnews"><img class="zero-bottom" alt="Flickr" src="//cdn.ucl.ac.uk/img/35x35xflickr.png.pagespeed.ic.KdAnMQjbrP.png" height="35" width="35"></a></li>
+  <li><a href="//www.instagram.com/ucl/"><img class="zero-bottom" alt="Instagram" src="//cdn.ucl.ac.uk/img/35x35xinstagram-badge.png.pagespeed.ic.OPAzj9OMyV.png" height="35" width="35"></a></li>
+  <li><a href="//www.tiktok.com/@uclofficial"><img class="zero-bottom" alt="TikTok" src="//cdn.ucl.ac.uk/img/tiktok.png" height="35" width="35"></a></li>
+</ul>
+    <hr class="clear">
+    <ul class="footer__list list-unstyled zero-bottom">
+      <li class="footer__item text-muted small">University College London,&nbsp;Gower Street,&nbsp;London,&nbsp;WC1E 6BT&nbsp;Tel:&nbsp;+44&nbsp;(0)&nbsp;20 7679 2000</li>
+    </ul>
+    <ul class="list-inline footer__list list-unstyled list-inline--divided">
+      <li class="text-muted small">Copyright © 2026 UCL</li>
+      </li>
+      <li class="small"><a href="//www.ucl.ac.uk/legal-services/disclaimer">Disclaimer</a>
+      </li>
+      <li class="small"><a href="//www.ucl.ac.uk/foi">Freedom of Information</a>
+      </li>
+      <li class="small"><a href="//www.ucl.ac.uk/accessibility">Accessibility</a>
+      </li>
+      <li class="small"><a href="//www.ucl.ac.uk/legal-services/privacy">Privacy and Cookies</a>
+      </li>
+      <li class="small"><a href="//www.ucl.ac.uk/commercial-procurement/modern-day-slavery-statement">Slavery statement</a>
+      </li>
+      <li class="small"><a href="//www.ucl.ac.uk/about/contact-us">Contact Us</a>
+      </li>
+    </ul>
+  </div>
+</footer>
+
+
+  <script src="/research-computing-with-cpp/assets/js/lib/require.min.js"></script>
+  <script src="/research-computing-with-cpp/assets/js/main.js"></script>
+    <script>
+      require.config({
+        baseUrl: '/research-computing-with-cpp/assets/js/lib'
+      });
+        require(["app/general", "app/searchWithAutoComplete", "app/tabs"]);//load the default stuff
+    </script>
+
+</body>
+
+</html>
+
