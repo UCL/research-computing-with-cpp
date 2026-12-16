@@ -1,3 +1,8 @@
+---
+title: Parallel Performance
+---
+
+
 # Performance in Parallel Programs
 
 ## Scaling of Parallel Programs
