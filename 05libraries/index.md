@@ -14,8 +14,4 @@ This week we will consider code design in C++ in a more general sense. We'll enc
    - Imperative Programming
    - Object Oriented Programming
    - Functional Programming in C++ 
-3. [Error Handling](./sec02ErrorHandling.html)
-   - Exceptions
-   - Error codes
-   - `std::optional`
 4. [Code Design Summary and Guidance](sec03CppCodeDesign.html)
