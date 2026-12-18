@@ -17,6 +17,10 @@ This week we'll be looking at how to work with larger and more complex C++ proje
     - Automated optimisation and compiler flags
     - SIMD vectorisation
     - Constant expressions and compile time evaluation
+* [Error Handling](./sec02ErrorHandling.html)
+   - Exceptions
+   - Error codes
+   - `std::optional`
 * [Unit Testing](./sec04UnitTesting.html)
     - Installing the Catch2 testing library
     - Adding Catch2 to your CMake files
